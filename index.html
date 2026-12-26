@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-Liner Sprint</title>
+<meta name="claude:search" content="A phone-first arithmetic trainer for bank exam word problems. It drills picking the method first, then solving with ratios, LCM and percentages instead of algebra. Has guided steps, timed drills, trap checks, a ten-question exam set with negative marking, a revision queue and a speed report. Teal and marigold, rounded type. Also called a quant one-liner practice app or arithmetic shortcut quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="One-Liner">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b5f58">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Baloo 2';font-display:swap;font-weight:400 800;src:url(baloo2.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1514);--ink:light-dark(#10201e,#eaf3f1);--mute:light-dark(#53655f,#9db1ac);--main:#0b5f58;--tint:light-dark(#e3f2ef,#16302d);--on:light-dark(#0b5f58,#7fd6cb);--line:light-dark(#cfdedb,#2a3f3c);--card:light-dark(#fff,#142120);--sun:#f6a21e;--onsun:#24170a;--red:light-dark(#c4321b,#ff7d64);--ok:light-dark(#137a43,#4bd18b);--redt:light-dark(#fde8e3,#3a1c16);--okt:light-dark(#e0f5e9,#12331f);--sunt:light-dark(#fff0d2,#3a2c10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;text-align:left}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800}p{margin:0}h2{font-size:22px;margin:26px 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#view{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+.bar{position:sticky;top:0;z-index:5;background:var(--main);color:#fff;padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
+.bar>div{max-width:660px;margin:0 auto;display:flex;align-items:center;gap:6px}
+.bar h1{flex:1;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar button,.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.bar span{font-weight:700;padding-right:10px;font-variant-numeric:tabular-nums}
+svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;border-radius:16px;padding:8px 18px;font-weight:700;background:var(--tint);color:var(--on)}
+.btn.go{background:var(--sun);color:var(--onsun)}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1}
+.mute{color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="sheet" hidden></div>
+<style>
+.hero{background:var(--main);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 22px}
+.hero>div{max-width:628px;margin:0 auto}
+.hero header{display:flex;align-items:center}.hero h1{flex:1;font-size:32px}
+.parts{display:grid;gap:8px;margin:14px 0 6px}
+.parts>div{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-weight:700}
+.parts i{display:flex;gap:4px;font-style:normal}
+.parts b{height:34px;flex:0 0 calc(20% - 4px);border-radius:8px;background:#fff;color:#0b5f58;display:grid;place-items:center}
+.parts .t b{background:var(--sun);color:var(--onsun)}
+.hero p{font-size:16px;margin:8px 0 14px}
+.hero .btn{width:100%;font-size:20px;min-height:58px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.modes button{background:var(--tint);border-radius:18px;padding:12px 14px;min-height:96px;display:flex;flex-direction:column}
+.modes b{font-size:19px;line-height:1.15;color:var(--on)}.modes span{font-size:15px;line-height:1.3;margin-top:4px}
+.modes .hot{background:var(--sunt)}
+.list button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--line);min-height:60px}
+.list button>div{flex:1}.list b{display:block;line-height:1.2;font-size:18px}.list small{display:block;font-size:14px;color:var(--mute);line-height:1.3;margin-top:2px}
+.list em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.pill{border-radius:20px;padding:3px 10px;background:var(--tint);color:var(--on)}
+.pill.ok{background:var(--okt);color:var(--ok)}.pill.weak{background:var(--redt);color:var(--red)}.pill.slow{background:var(--sunt);color:light-dark(#7a4a00,#ffc562)}
+details{border-bottom:1px solid var(--line)}summary{min-height:48px;padding:10px 0;font-weight:700;cursor:pointer}details p{margin:0 0 10px}
+</style>
+<style>
+.tm{height:8px;background:var(--line)}.tm i{display:block;height:100%;width:0;background:var(--sun)}.tm.over i{background:var(--red)}
+.q{font-size:20px;line-height:1.42;font-weight:600;margin:18px 0 16px}
+.ops{display:grid;gap:9px}
+.ops button{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;min-height:52px;padding:6px 14px;font-weight:700;font-size:18px;background:var(--card);line-height:1.2}
+.ops kbd{font:inherit;font-size:14px;color:var(--mute);width:1.1em;flex:none}
+.ops .ok{border-color:var(--ok);background:var(--okt)}.ops .bad{border-color:var(--red);background:var(--redt)}.ops .sel{border-color:var(--sun);background:var(--sunt)}
+.ops.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ops [disabled]{cursor:default}
+.ver{margin-top:16px;border-radius:16px;padding:12px 14px;background:var(--okt)}.ver.no{background:var(--redt)}.ver b{font-size:19px;display:block;line-height:1.25}
+.ways{display:grid;gap:14px;margin-top:16px}
+.way h3{font-size:18px;margin-bottom:6px}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+li{counter-increment:s;display:flex;gap:10px;padding:5px 0;line-height:1.35}
+li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--sun);color:var(--onsun)}
+.x li{color:var(--mute);font-size:16px}.x li::before{background:var(--line);color:var(--ink)}
+@media(min-width:620px){.ways{grid-template-columns:3fr 2fr;gap:24px}}
+.tip{background:var(--sunt);border-radius:18px;padding:14px 16px;margin-top:16px}.tip b{display:block;font-size:19px;line-height:1.2;margin-bottom:4px}
+.hint{margin-top:16px;padding:10px 14px;border-radius:16px;background:var(--tint);font-size:17px;line-height:1.4}
+.ask{font-size:19px;font-weight:800;margin:16px 0 10px;line-height:1.25}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:12px}.foot .row{margin:0}
+.shake{animation:sh .26s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:12px}
+.pal button{height:44px;border-radius:10px;background:var(--tint);display:grid;place-items:center;font-weight:700;font-size:16px}.pal .d{background:var(--main);color:#fff}.pal .c{outline:3px solid var(--sun);outline-offset:-1px}
+.big{font-size:64px;font-weight:800;line-height:1}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.nums div{background:var(--tint);border-radius:16px;padding:10px;text-align:center}.nums b{display:block;font-size:24px;line-height:1.1}.nums span{font-size:14px;line-height:1.2;display:block}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.heat button{border-radius:14px;padding:9px 11px;min-height:74px;background:var(--tint);display:flex;flex-direction:column;justify-content:space-between;line-height:1.2;font-size:15px;font-weight:600}
+.heat small{font-size:14px;font-weight:700}.heat .ok{background:var(--okt)}.heat .weak{background:var(--redt)}.heat .slow{background:var(--sunt)}
+#sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,16,14,.55)}#sheet[hidden]{display:none}
+#sheet>div{background:var(--bg);width:100%;max-width:680px;max-height:90%;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+textarea{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;min-height:80px}
+</style>
+<script>
+/* ENGINE: every question type lives here. Each generator picks a clean answer first, then writes the question around it.
+   g(r) returns { q: question, a: answer, u: unit, s: [[ask, answer, working], ...], x: textbook lines, w: [[wrong answer, why], ...], ck: answer satisfies the question }
+   Returning null means "numbers not clean, try again". */
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a), lcm = (a, b) => a * b / gcd(a, b);
+const isI = n => Math.abs(n - Math.round(n)) < 1e-9, near = (a, b) => Math.abs(a - b) < 1e-6;
+const N = n => (+(+n).toFixed(2)).toLocaleString('en-IN'), inr = n => '₹' + N(n);
+const ratio = (a, b) => { const k = gcd(a, b); return a / k + ' : ' + b / k; };
+const frac = (a, b) => { const k = gcd(a, b); return b / k === 1 ? '' + a / k : a / k + '/' + b / k; };
+const GL = { '1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾' };
+const pct = (a, b) => { const n = 100 * a, w = Math.floor(n / b), m = n % b; if (!m) return w + '%'; const f = frac(m, b); return (w || '') + (GL[f] || (w ? ' ' : '') + f) + '%'; };
+const fmt = (v, u) => typeof v === 'string' ? v : u === '₹' ? inr(v) : N(v) + (u || '');
+const rng = () => ({ i: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), p: a => a[Math.floor(Math.random() * a.length)] });
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pl = (n, w) => N(n) + ' ' + w + (n === 1 ? '' : 's');
+
+/* mental-maths wording: fraction first, then the A% of B = B% of A flip, then a clean split */
+const talk = p => { p = Math.abs(p); const c = 100 / gcd(p, 100); if (c <= 10 || c === 20 && p === 5 || p === 4) return `${p}% = ${frac(p, 100)}`; const s = split(p); return s ? `${p}% = ${s[0]}% ${s[1]} ${s[2]}%` : `${p}% = ${frac(p, 100)}`; };
+const split = p => { for (const [A, d] of [[5, 1], [5, 2], [5, 3], [50, 5], [50, 1], [50, 2], [50, 4], [25, 1], [25, 5], [10, 5], [10, 1], [10, 2], [10, 4], [20, 2], [20, 4], [20, 1], [25, 10], [50, 10], [75, 5], [75, 10], [100, 5], [100, 10], [100, 4], [100, 2], [100, 8], [100, 15], [50, 15], [50, 8], [50, 12], [50, 6], [10, 3], [20, 3], [30, 1], [30, 2], [30, 3], [30, 4], [30, 5], [40, 1], [40, 2], [40, 3], [40, 4]]) { if (A + d === p) return [A, '+', d]; if (A - d === p) return [A, '−', d]; } return null; };
+const easy = p => 100 / gcd(p, 100) <= 10;
+const plan = (p, b) => { const c = 100 / gcd(p, 100); if (p < 100 && easy(p) && b % c === 0) return 'frac'; if (b <= 200 && b !== 100 && easy(b)) return 'flip'; if (split(p)) return 'split'; return 'frac'; };
+const of = (p, b) => { const v = N(p * b / 100), k = plan(p, b), s = split(p); if (b === 100) return `${p}% of 100 = ${v}`;
+  return k === 'frac' ? `${p}% of ${N(b)} = ${frac(p, 100)} of ${N(b)} = ${v}` : k === 'flip' ? `${p}% of ${b} = ${b}% of ${p} = ${frac(b, 100)} of ${p} = ${v}` : `${p}% of ${N(b)} = ${s[0]}% ${s[1]} ${s[2]}% = ${N(s[0] * b / 100)} ${s[1]} ${N(s[2] * b / 100)} = ${v}`; };
+const hintOf = (p, b) => { const k = plan(p, b), s = split(p); if (b === 100) return `Out of 100, ${p}% is just ${p}.`; return k === 'frac' ? `${p}% is ${frac(p, 100)}, so take that fraction.` : k === 'flip' ? `Flip it: ${p}% of ${b} is the same as ${b}% of ${p}.` : `Split it: ${p}% = ${s[0]}% ${s[1]} ${s[2]}%.`; };
+const ud = v => v === 0 ? 'No change' : N(Math.abs(v)) + '% ' + (v > 0 ? 'increase' : 'decrease');
+const ig = (what, ans, others, why) => [`They ask only for ${what}. What can you ignore?`, ans, `Ignore ${ans}. ${why}`, `Read the last line first. When only ${what} is asked, some figure usually cancels out.`, others];
+
+const MODELS = {
+  frac: ['Turn the % into a fraction', 'The % given is a friendly fraction (25% = 1/4). Work with its top and bottom as whole parts.'],
+  base: ['Start at 100 and chain the changes', 'One % change follows another, and the real amount does not matter yet. Run 100 through every change, then match the end value.'],
+  part: ['Find what one part (or 1%) is worth', 'A gap in parts or % is matched by a gap in ₹, marks or years. Divide once, then scale.'],
+  same: ['Scale the ratios until the unchanged thing matches', 'Two ratios, and one quantity or difference never changed. Make that term equal in both.'],
+  keep: ['Multiply the fractions that are kept', 'Something is taken out of the remainder again and again. Multiply what stays.'],
+  allig: ['Alligation cross', 'Two groups and one average in between. Take the two gaps and reverse them.'],
+  lcm: ['Take the LCM as the total', 'Several "in so many days / hours" for one job. LCM = total units, then units per day. A leak gets a minus sign.'],
+  md: ['Workers × days', 'A group size changes. Count the job in worker-days.'],
+  inv: ['Flip the ratio (one up, other down)', 'Product is fixed: speed × time, price × quantity, efficiency × days. Flip the ratio.'],
+  rel: ['Total length ÷ relative speed', 'Something crosses, meets or catches something. Add or subtract speeds, then divide.'],
+  half: ['Half the sum, half the difference', 'Boat and stream. Get downstream and upstream speed, then take half of sum or difference.'],
+  mt: ['Capital × months', 'Partners put in different money for different time. Multiply, then reduce the ratio.'],
+  dev: ['Share out the deviation from the average', 'Do not find the totals. Work only with surplus and deficit from the average.'],
+  cnt: ['Favourable ways ÷ total ways', 'Selecting or arranging. Count the wanted cases, then the total cases.']
+};
+const MODS = [
+  ['pct', 'Percentage engine', 'Percentage, profit and loss, SI and CI'],
+  ['rat', 'Ratio and balance', 'Ages, income, partnership, mixtures'],
+  ['wrk', 'Work and pipes', 'Time and work, wages, pipes and leaks'],
+  ['mot', 'Motion', 'Speed, trains, boats'],
+  ['ext', 'Averages and extras', 'Average, area, probability, arrangements']
+];
+
+const Q = [
+/* ---------- percentage engine ---------- */
+{ id: 'pmore', m: 'pct', f: 'frac', T: 15, n: 'More than / less than', tip: 'Up by a/b means down by a/(a+b). Down by a/b means up by a/(b−a). The rupees never matter.', g(r) {
+  const up = r.i(0, 1), [a, b] = up ? r.p([[1, 4], [1, 3], [2, 3], [3, 2], [1, 9], [3, 7], [9, 11], [3, 17], [7, 13], [1, 1]]) : r.p([[1, 5], [3, 5], [3, 4], [4, 5], [3, 8], [2, 7], [1, 6], [4, 9], [1, 11], [3, 13], [1, 2]]);
+  const p = pct(a, b), c = up ? a + b : b - a, A = 100 * a / c, R = up ? (a + b) * r.i(2, 9) * 500 : b * r.i(2, 9) * 5, one = a > 1 ? 's' : '';
+  const q = up ? `A's salary is ${p} more than B's salary. If A earns ${inr(R)}, B's salary is what per cent less than A's?` : `The price of a pen is ${p} less than that of a notebook. If the notebook costs ${inr(R)}, its price is what per cent more than that of the pen?`;
+  const X = up ? 'A' : 'the pen', B = up ? 'B' : 'the notebook';
+  return { q, a: A, u: '%', s: [ig('a %', inr(R), [p, 'Nothing, all is needed'], 'Every rupee figure scales together, so it cancels.'),
+    [`Write ${p} as a fraction`, frac(a, b), `${p} = ${frac(a, b)}`, 'No decimals here. This is a fraction worth knowing by heart.'],
+    [`Take ${B} = ${b} parts. How many parts is ${X}?`, '' + c, up ? `B = ${b}, so A = ${b} + ${a} = ${c}` : `Notebook = ${b}, so pen = ${b} − ${a} = ${c}`, `Anchor on the word after "than". That one gets the ${b} parts, and the other is ${a} part${one} ${up ? 'more' : 'less'}.`],
+    [`Gap ÷ ${X}, as a %`, A + '%', `${a}/${c} = ${A}%`, `Common trap: the comparison is now with ${X}, so the bottom is ${c}, not ${b}.`]],
+    x: [`Let ${B} = x`, `${up ? 'A' : 'Pen'} = x ${up ? '+' : '−'} ${p} of x`, `Difference ÷ ${X} × 100`, 'x cancels at the very end'],
+    w: [[100 * a / b, `That is the same % again. The base has changed to ${X}.`], [100 * b / c, `That is ${B} as a % of ${X}, not the gap.`]], ck: up ? near((100 + 100 * a / b) * (1 - A / 100), 100) : near((100 + A) * (1 - a / b), 100) }; } },
+
+{ id: 'pexp', m: 'pct', f: 'inv', T: 35, n: 'Price up, quantity down', tip: 'Money is fixed, so the quantity ratio is the price ratio flipped.', g(r) {
+  const [a, b] = r.p([[1, 4], [1, 5], [1, 8], [3, 5], [1, 10], [3, 10], [2, 5], [1, 2]]), c = r.i(1, 4), v = r.i(2, 9), k = a * c, M = c * (a + b) * b * v, o = b * v, n = (a + b) * v, isN = r.i(0, 1);
+  if (n > 160 || k < 2) return null;
+  return { q: `A ${pct(a, b)} rise in the price of sugar lets a family buy ${k} kg less for ${inr(M)}. What is the ${isN ? 'new' : 'original'} price per kg?`, a: isN ? n : o, u: '₹',
+    s: [['Old price : new price', ratio(b, a + b), `Price ${b} : ${a + b}`], ['Same money. Old quantity : new quantity', ratio(a + b, b), `Quantity ${a + b} : ${b}`], [`Gap of ${a} part${a > 1 ? 's' : ''} = ${k} kg. The ${isN ? 'new' : 'old'} quantity?`, (isN ? c * b : c * (a + b)) + ' kg', `1 part = ${c} kg, so ${isN ? 'new' : 'old'} quantity = ${isN ? c * b : c * (a + b)} kg`], ['Money ÷ quantity', inr(isN ? n : o), `${inr(M)} ÷ ${isN ? c * b : c * (a + b)} = ${inr(isN ? n : o)}`]],
+    h: [`${pct(a, b)} is ${frac(a, b)}. So if the old price is ${b} parts, the new one is ${a} more.`, 'The money spent is constant, so just flip the price ratio.', `The quantity gap is ${a} part${a > 1 ? 's' : ''}. Find one part, then scale.`, 'Use the quantity that goes with the price they ask for.'],
+    x: ['Let old price = x', `New price = ${1 + a / b}x`, `${M}/x − ${M}/(${1 + a / b}x) = ${k}`, 'Solve for x'],
+    w: [[isN ? o : n, `That is the ${isN ? 'original' : 'new'} price.`], [M * a / (b * k), 'Quantity does not fall by the same % as the price rose.']], ck: near(M / o - M / n, k) }; } },
+
+{ id: 'psucc', m: 'pct', f: 'base', T: 30, n: 'Successive change', tip: 'Anchor at 100 and take each % as a fraction. Then find the multiplier.', g(r) {
+  const P = [10, 20, 25, 30, 40, 50, 5, 15], a = r.p(P) * r.p([1, 1, -1]), b = r.p(P) * r.p([1, -1]), net = (100 + a) * (100 + b) / 100; if (!isI(net) || net === 100) return null;
+  const O = r.i(4, 60) * 1000, E = O * net / 100, d = v => v > 0 ? 'rose by ' + v + '%' : 'fell by ' + (-v) + '%', askP = r.i(0, 2) === 0, f1 = 100 + a;
+  const s = [['Take 100 as the start. After the first change?', '' + f1, `${talk(a)}, so 100 → ${f1}`, 'You do not need the real number yet. Start with a clean 100.'],
+    [`${f1} after the second change`, '' + net, `${of(Math.abs(b), f1)}, so ${f1} → ${net}`, `The second % works on ${f1}, not on 100. ${hintOf(Math.abs(b), f1)}`]];
+  if (askP) return { q: `The population of a town was ${N(O)}. It ${d(a)} in the first year and ${d(b)} in the second year. What is the overall percentage change?`, a: ud(net - 100),
+    s: [ig('a %', N(O), [d(a), d(b), 'Nothing, all is needed'], 'Any starting number gives the same %, so use 100.'), ...s, ['Compare with 100', ud(net - 100), `100 → ${net} is ${ud(net - 100)}`, 'Because you started from 100, the gap is the answer.']],
+    x: ['Let the population = x', `New = x × ${(100 + a) / 100} × ${(100 + b) / 100}`, '(New − x) ÷ x × 100'], w: [[ud(a + b), 'The two % were simply added. The second acts on the new value.'], [ud(100 - net), 'Wrong direction.']], ck: near((1 + a / 100) * (1 + b / 100) * 100, net) };
+  if (a + b === 0) return null;
+  return { q: `The population of a town ${d(a)} in the first year and ${d(b)} in the second year. If it is now ${N(E)}, what was it two years ago?`, a: O, u: '',
+    s: [...s, [`${net} parts = ${N(E)}. The multiplier?`, N(E / net), `1 part = ${N(E)} ÷ ${net} = ${N(E / net)}`, 'Now bring in the real number. What does one part stand for?'], ['The start was 100 parts', N(O), `100 × ${N(E / net)} = ${N(O)}`, 'Just add two zeros to the multiplier.']],
+    x: ['Let the population = x', `x × ${(100 + a) / 100} × ${(100 + b) / 100} = ${N(E)}`, `x = ${N(E)} ÷ ${net / 100}`],
+    w: [[E * 100 / (100 + a + b), 'The two % were simply added. The second change acts on the new value.'], [E * net / 100, 'You went forward again. The question asks for the start.'], [E * 100 / (100 + a), 'Only one of the two changes was undone.']], ck: near(O * (1 + a / 100) * (1 + b / 100), E) }; } },
+
+{ id: 'pspend', m: 'pct', f: 'keep', T: 35, n: 'Spends from the remainder', tip: 'Turn each % into a fraction, then multiply only what is kept.', g(r) {
+  const P = [[1, 5], [1, 4], [2, 5], [1, 10], [3, 10], [1, 2], [1, 3], [1, 8], [1, 6], [1, 7], [1, 12]], a = r.p(P), b = r.p(P), c = r.i(0, 1) ? r.p(P) : null, I = r.i(8, 90) * 1000, K = v => frac(v[1] - v[0], v[1]);
+  let n = (a[1] - a[0]) * (b[1] - b[0]), d = a[1] * b[1]; if (c) { n *= c[1] - c[0]; d *= c[1]; } const k = gcd(n, d), S = I * n / d, askP = r.i(0, 2) === 0; if (a === b || d / k > 40 || (askP ? !isI(100 * n / d) : !isI(S) || S % 50)) return null;
+  const st = (v, w) => [`${pct(...v)} goes on ${w}. Fraction kept?`, K(v), `${w[0].toUpperCase() + w.slice(1)} ${pct(...v)} = ${frac(...v)}, keeps ${K(v)}`, `${pct(...v)} is ${frac(...v)}. Do not work out the ${w} money, only what stays.`], s = [st(a, 'rent'), st(b, 'food')]; if (c) s.push(st(c, 'travel'));
+  s.push(['Multiply the kept fractions', frac(n, d), `Saves ${frac(n, d)} of income`, 'Cancel across before you multiply.']);
+  const body = `spends ${pct(...a)} of his income on rent${c ? ',' : ' and'} ${pct(...b)} of the remainder on food${c ? `, and ${pct(...c)} of what is then left on travel` : ''}`;
+  const x = ['Let income = x', `Rent = ${frac(...a)} x, left = ${K(a)} x`, `Food = ${frac(...b)} of that, subtract again`, ...(c ? ['Travel, subtract again'] : [])], sum = 1 - a[0] / a[1] - b[0] / b[1] - (c ? c[0] / c[1] : 0), keep = (1 - a[0] / a[1]) * (1 - b[0] / b[1]) * (c ? 1 - c[0] / c[1] : 1);
+  if (askP) return { q: `Ravi earns ${inr(I)}. He ${body}. What per cent of his income does he save?`, a: 100 * n / d, u: '%', s: [ig('a %', inr(I), [pct(...a) + ' on rent', pct(...b) + ' on food', 'Nothing, all is needed'], 'The saving % is the same for any income.'), ...s, ['As a %', 100 * n / d + '%', `${frac(n, d)} = ${100 * n / d}%`, 'Convert the fraction straight to a %.']], x: [...x, 'Saving ÷ x × 100'], w: [[100 * sum, 'All the % were taken on full income. Read "of the remainder" again.'], [100 - 100 * n / d, 'That is what he spends.']], ck: near(keep * 100, 100 * n / d) };
+  s.push([`${frac(n, d)} of income = ${inr(S)}. One part?`, inr(S / (n / k)), `${n / k} part${n / k > 1 ? 's' : ''} = ${inr(S)}, so 1 part = ${inr(S / (n / k))}`, `Income is ${d / k} parts and saving is ${n / k}. Find one part first.`], [`Income = ${d / k} parts`, inr(I), `${d / k} × ${N(S / (n / k))} = ${inr(I)}`, 'Scale up by the bottom of the fraction.']);
+  return { q: `Ravi ${body}. If he saves ${inr(S)}, what is his income?`, a: I, u: '₹', s, x: [...x, `Set what is left = ${inr(S)}, solve`], w: [[S / sum, 'All the % were taken on full income. Read "of the remainder" again.']], ck: near(I * keep, S) }; } },
+
+{ id: 'pvote', m: 'pct', f: 'part', T: 40, n: 'Election with invalid votes', tip: 'Margin % = 2 × winner % − 100. Take it on valid votes, then find 1%.', g(r) {
+  const v = 100 - r.p([5, 10, 15, 20, 25, 4]), w = r.p([52, 54, 55, 56, 58, 60, 62, 65, 70]), T = r.i(4, 60) * 500, g = 2 * w - 100, net = v * g / 100, M = T * net / 100; if (!isI(M) || !isI(net)) return null;
+  return { q: `In an election between two candidates, ${100 - v}% of the votes cast were invalid. The winner got ${w}% of the valid votes and won by ${N(M)} votes. How many votes were cast?`, a: T, u: '',
+    s: [['Winner % − loser %, on valid votes', g + '%', `${w} − ${100 - w} = ${g}% of valid votes`, `The loser gets the other ${100 - w}%. The margin is the gap, not the winner's share.`], [`Take 100 votes cast, so ${v} are valid. The margin?`, '' + net, of(g, v), `Invalid votes go out first. ${hintOf(g, v)}`], [`${net} parts = ${N(M)}. The multiplier?`, N(M / net), `1 part = ${N(M)} ÷ ${net} = ${N(M / net)}`, 'Match the parts with the real margin.'], ['Votes cast = 100 parts', N(T), `100 × ${N(M / net)} = ${N(T)}`, 'They ask for votes cast, not valid votes.']],
+    x: ['Let total votes = x', `Valid = ${v / 100}x`, `Winner = ${w / 100} × ${v / 100}x, loser = ${(100 - w) / 100} × ${v / 100}x`, `Difference = ${N(M)}, solve`],
+    w: [[M * 100 / g, 'These are the valid votes. The question asks for votes cast.'], [M * 1e4 / (v * w), 'The margin is winner − loser, not the winner\'s share.']], ck: near(T * v / 100 * w / 100 - T * v / 100 * (100 - w) / 100, M) }; } },
+
+{ id: 'ppass', m: 'pct', f: 'part', T: 30, n: 'Fails by, passes by', tip: 'The % gap equals the marks gap. Shortfall and excess are added.', g(r) {
+  const M = r.i(2, 10) * 100, a = r.i(20, 35), b = a + r.i(5, 25), k = r.i(a + 1, b - 1), f = M * (k - a) / 100, e = M * (b - k) / 100, pm = M * k / 100, ask = r.i(0, 1); if (!isI(f) || !isI(e) || !isI(pm) || !isI(M * a / 100)) return null;
+  const s = [['% gap between the two students', (b - a) + '%', `${b} − ${a} = ${b - a}%`], ['Marks gap between them', '' + (f + e), `${f} short + ${e} over = ${f + e} marks`], ['Maximum marks', N(M), `1% = ${(f + e) / (b - a)}, so 100% = ${N(M)}`]]; if (ask) s.push(['Pass marks', '' + pm, `${of(a, M)}, plus ${f} = ${pm}`]);
+  return { q: `A student who scores ${a}% marks fails by ${f} marks. Another who scores ${b}% gets ${e} marks more than the pass mark. What ${ask ? 'are the pass marks' : 'are the maximum marks'}?`, a: ask ? pm : M, u: '', s,
+    h: ['Both students wrote the same paper, so the % gap and the marks gap are the same thing.', 'Trap: one is below the pass mark and one is above, so add the two marks.', `Find 1% first: ${f + e} ÷ ${b - a} = ${(f + e) / (b - a)}. Then add two zeros.`, `${hintOf(a, M)} Then add the shortfall.`],
+    x: ['Let maximum marks = x', `Pass = ${a / 100}x + ${f}`, `Pass = ${b / 100}x − ${e}`, 'Equate and solve'],
+    w: [[ask ? M : pm, ask ? 'That is the maximum, not the pass mark.' : 'That is the pass mark, not the maximum.'], [Math.abs(e - f) * 100 / (b - a), 'One is below the pass mark and one above, so the marks must be added.'], [M * a / 100, 'That is the first student\'s score.']], ck: near(M * a / 100 + f, M * b / 100 - e) }; } },
+
+{ id: 'pmark', m: 'pct', f: 'base', T: 30, n: 'Mark-up and discount', tip: 'Anchor CP = 100, go to MP, then SP. The gap from 100 gives the multiplier.', g(r) {
+  const m = r.p([20, 25, 30, 40, 50, 60, 35, 80]), d = r.p([10, 15, 20, 25, 30, 5, 12]), mp = 100 + m, sp = mp * (100 - d) / 100; if (!isI(sp) || sp === 100) return null;
+  const k = r.i(2, 40), C = k * 100, e = Math.abs(sp - 100), X = e * k, up = sp > 100, ask = r.i(0, 2), gl = up ? 'gains' : 'loses', pn = up ? 'profit' : 'loss';
+  const s = [['Take CP = 100. The marked price?', '' + mp, `${talk(m)}, so MP = ${mp}`, 'Start from a clean 100. The mark-up is always on cost.'], [`SP after ${d}% off ${mp}`, '' + sp, `${of(d, mp)}, so SP = ${sp}`, `The discount is on ${mp}, not on 100. ${hintOf(d, mp)}`]];
+  const x = ['Let CP = x', `MP = ${mp / 100}x`, `SP = ${(100 - d) / 100} × ${mp / 100}x`];
+  if (ask === 2) return { q: `A trader buys an article for ${inr(C)}, marks it ${m}% above cost and allows a ${d}% discount. What is his ${pn} per cent?`, a: e, u: '%', s: [ig('a %', inr(C), [m + '% mark-up', d + '% discount', 'Nothing, all is needed'], 'The % is the same for any cost, so use 100.'), ...s, [`${up ? 'Profit' : 'Loss'} %`, e + '%', `100 → ${sp} is ${e}% ${pn}`, 'You started from 100, so the gap is already the %.']], x: [...x, '(SP − CP) ÷ x × 100'], w: [[Math.abs(m - d), 'You cannot subtract the two %. They act on different prices.'], [m, 'That is the mark-up.']], ck: near(Math.abs((1 + m / 100) * (1 - d / 100) * 100 - 100), e) };
+  return { q: `A trader marks an article ${m}% above cost and allows a ${d}% discount. If he ${gl} ${inr(X)}, what is the ${ask ? 'marked' : 'cost'} price?`, a: ask ? mp * k : C, u: '₹',
+    s: [...s, [`Gap of ${e} part${e > 1 ? 's' : ''} = ${inr(X)}. The multiplier?`, '' + k, `${up ? 'Profit' : 'Loss'} ${e} parts = ${inr(X)}, so 1 part = ${inr(k)}`, `The gap between ${sp} and 100 is the ${pn}. What is one part worth?`], [`The ${ask ? 'marked price is ' + mp : 'cost price is 100'} parts`, inr(ask ? mp * k : C), `${ask ? mp : 100} × ${k} = ${inr(ask ? mp * k : C)}`, `Check the last line. They want the ${ask ? 'marked' : 'cost'} price.`]],
+    x: [...x, `SP − CP = ${up ? '' : '−'}${X}, solve`],
+    w: [[ask ? C : mp * k, `That is the ${ask ? 'cost' : 'marked'} price.`], [Math.abs(X * (ask ? mp : 100) / (m - d)), 'Discount is on the marked price, so you cannot just subtract the two %.'], [sp * k, 'That is the selling price.']], ck: near(Math.abs(C * (1 + m / 100) * (1 - d / 100) - C), X) }; } },
+
+{ id: 'ptwo', m: 'pct', f: 'frac', T: 30, n: 'Two articles, same SP', tip: 'Same SP, same % gain and loss: always a loss. Square the fraction.', g(r) {
+  const [g, b] = r.p([[10, 990], [20, 480], [25, 750], [30, 910], [50, 150], [40, 840]]), S = b * r.i(1, 8), z = gcd(g, 100), n = g / z, d = 100 / z, p = n * n, q = d * d, t = q - p, A = 2 * S * p / t, askP = r.i(0, 2) === 0, l = g * g / 100;
+  const s = [[`${g}% as a fraction`, frac(n, d), `${g}% = ${frac(n, d)}`, 'Same SP with equal gain and loss % always ends in a loss. The fraction tells you how much.'], ['Square it', frac(p, q), `Loss = ${frac(p, q)} of total cost`, 'Trap: the gain and loss do not cancel, because the two cost prices differ.']];
+  if (askP) return { q: `A man sells two phones at ${inr(S)} each. He gains ${g}% on one and loses ${g}% on the other. What is his overall loss per cent?`, a: l, u: '%', s: [ig('a %', inr(S), [g + '% gain', g + '% loss', 'Nothing, all is needed'], 'The loss % is the same whatever the price.'), ...s, ['As a %', N(l) + '%', `${frac(p, q)} = ${N(l)}%`, `Quick check: ${g} × ${g} ÷ 100.`]], x: ['Find CP of each phone', 'Add both CPs', '(Total CP − total SP) ÷ total CP × 100'], w: [[0, 'The two cost prices differ, so they do not cancel.'], [g, 'That is the % on one phone.'], [2 * l, 'Square it once. There is no doubling.']], ck: near(100 * (1 - 2 / (1 / (1 + g / 100) + 1 / (1 - g / 100))), l) };
+  return { q: `A man sells two phones at ${inr(S)} each. He gains ${g}% on one and loses ${g}% on the other. What is his total loss?`, a: A, u: '₹',
+    s: [...s, [`Total cost = ${q} parts. Total SP?`, '' + t, `SP = ${q} − ${p} = ${t} parts`, `Loss is ${p} part${p > 1 ? 's' : ''} out of ${q}, so take it away.`], [`${t} parts = both SPs. The multiplier?`, inr(2 * S / t), `${inr(2 * S)} ÷ ${t} = ${inr(2 * S / t)}`, `Two phones, so total SP is 2 × ${N(S)} = ${N(2 * S)}.`], [`Loss = ${p} part${p > 1 ? 's' : ''}`, inr(A), `${p} × ${N(2 * S / t)} = ${inr(A)}`, 'Scale the loss parts by the same multiplier.']],
+    x: [`CP of first = ${N(S)} × 100/${100 + g}`, `CP of second = ${N(S)} × 100/${100 - g}`, 'Add both CPs', 'Subtract total SP'],
+    w: [[0, 'The gain and loss are on different cost prices, so they do not cancel.'], [2 * S * l / 100, 'The loss % is on cost, not on selling price.'], [A / 2, 'Remember there are two phones.']], ck: near(S / (1 + g / 100) + S / (1 - g / 100) - 2 * S, A) }; } },
+
+{ id: 'pdish', m: 'pct', f: 'frac', T: 30, n: 'Dishonest shopkeeper', tip: 'Ignore the price per kg. Gain = (paid for − given) ÷ given.', g(r) {
+  const w = r.p([500, 600, 750, 800, 840, 875, 880, 900, 950, 960]), m = r.p([0, 0, 5, 8, 10, 12, 14, 20, 26, 25, -4, -10]), pay = 1000 + 10 * m, A = 100 * (pay - w) / w, c = r.i(6, 24) * 5; if (!isI(A) || A <= 0) return null;
+  const how = m === 0 ? 'claims to sell at cost price' : m > 0 ? `claims to sell at ${m}% profit` : `offers a ${-m}% discount on cost price`;
+  return { q: `A shopkeeper buys rice at ${inr(c)} per kg. He ${how} but uses a weight of ${w} g in place of 1 kg. What is his actual gain per cent?`, a: A, u: '%',
+    s: [ig('a %', inr(c) + ' per kg', [w + ' g', ...(m ? [Math.abs(m) + '%'] : ['1 kg']), 'Nothing, all is needed'], 'The price is in both cost and sale, so it cancels.'),
+      ['Work in grams. He collects money for how many grams?', '' + pay, m ? `${of(Math.abs(m), 1000)}, so he collects for ${pay} g` : 'He collects for 1000 g', m ? `He bills 1000 g, then ${m > 0 ? 'adds' : 'cuts'} ${Math.abs(m)}%. ${hintOf(Math.abs(m), 1000)}` : 'At cost price he simply bills the full 1000 g.'],
+      ['Extra grams he is paid for', '' + (pay - w), `${pay} − ${w} = ${pay - w}`, `He really gives only ${w} g.`],
+      ['Extra ÷ given', A + '%', `${pay - w}/${w} = ${frac(pay - w, w)} = ${A}%`, `Common trap: divide by the ${w} g he spends, not by 1000. Reduce the fraction first.`]],
+    x: ['Let CP of 1 g = x', `CP of ${w} g = ${w}x`, `SP = ${pay}x`, `Profit % = ${pay - w}x ÷ ${w}x × 100`],
+    w: [[100 * (pay - w) / 1000, `Divide by the ${w} g he gives, not by 1000 g.`], [100 * (1000 - w) / w, 'The claimed profit or discount was left out.'], [100 * (1000 - w) / 1000 + m, 'The two % were simply added.']], ck: near(w * (1 + A / 100), 1000 * (1 + m / 100)) }; } },
+
+{ id: 'pshift', m: 'pct', f: 'part', T: 20, n: 'From loss to gain', tip: 'SP is (100 ± %) parts. Find 1 part and jump to the new SP.', g(r) {
+  const l = r.p([4, 5, 8, 10, 12, 15, 20, 25]), g = r.p([5, 8, 10, 12, 15, 20, 25, 30]), C = r.i(2, 40) * 100;
+  if (r.i(0, 1)) { const S = C * (100 - l) / 100, A = C * (100 + g) / 100; if (!isI(S) || !isI(A)) return null;
+    return { q: `By selling a watch for ${inr(S)}, a man loses ${l}%. At what price should he sell it to gain ${g}%?`, a: A, u: '₹',
+      s: [[`${inr(S)} is how many % of CP?`, (100 - l) + '%', `${inr(S)} = ${100 - l}%`], ['1% of CP', inr(S / (100 - l)), `1% = ${inr(S / (100 - l))}`], [`New SP = ${100 + g}%`, inr(A), `${100 + g} × ${N(S / (100 - l))} = ${inr(A)}`]],
+      h: [`A ${l}% loss means the SP is ${100 - l} parts of a CP of 100.`, 'That is your multiplier.', `Trap: the gain is on cost, so jump to ${100 + g} parts, not on top of the old SP.`],
+      x: ['Let CP = x', `${(100 - l) / 100}x = ${N(S)}, find x`, `New SP = ${(100 + g) / 100}x`], w: [[C, 'That is the cost price.'], [S * (100 + g + l) / 100, 'The % must be on cost, not on the old selling price.'], [S * (100 + g) / 100, 'The gain is on cost price, not on the old selling price.']], ck: near(A / S, (100 + g) / (100 - l)) }; }
+  const X = C * (l + g) / 100; if (!isI(X)) return null;
+  return { q: `A man sold a chair at a loss of ${l}%. Had he sold it for ${inr(X)} more, he would have gained ${g}%. What is the cost price?`, a: C, u: '₹',
+    s: [['Total % jump from loss to gain', (l + g) + '%', `${l} + ${g} = ${l + g}%`], [`${l + g}% = ${inr(X)}. 1%?`, inr(X / (l + g)), `1% = ${inr(X / (l + g))}`], ['Cost price', inr(C), `100% = ${inr(C)}`]],
+    h: [`Take CP as 100. He goes from ${100 - l} up to ${100 + g}, crossing 100, so add the two %.`, 'Match the parts with the rupees and find one part.', 'Cost is 100 parts, so add two zeros.'],
+    x: ['Let CP = x', `First SP = ${(100 - l) / 100}x`, `${(100 - l) / 100}x + ${N(X)} = ${(100 + g) / 100}x`, 'Solve'], w: [[Math.abs(100 * X / (g - l)), 'Going from loss to gain crosses zero, so add the two %.'], [100 * X / g, 'The loss was left out of the jump.'], [C * (100 - l) / 100, 'That is the first selling price.']], ck: near(C * (1 - l / 100) + X, C * (1 + g / 100)) }; } },
+
+{ id: 'pcpsp', m: 'pct', f: 'frac', T: 15, n: 'CP of these = SP of those', tip: 'Flip the counts to get CP : SP. Gain = (a − b)/b.', g(r) {
+  const b = r.i(8, 40), a = r.i(6, 50), A = 100 * (a - b) / b, c = r.i(3, 30) * 5; if (a === b || !isI(A) || Math.abs(A) > 100) return null; const G = A > 0, k = gcd(a, b), p = b / k, q = a / k, h = Math.abs(p - q);
+  return { q: `A dealer buys articles at ${inr(c)} each. The cost price of ${a} articles equals the selling price of ${b} articles. What is the ${G ? 'gain' : 'loss'} per cent?`, a: Math.abs(A), u: '%',
+    s: [ig('a %', inr(c) + ' each', [a + ' articles', b + ' articles', 'Nothing, all is needed'], 'Only the two counts matter.'), ['CP : SP of one article', `${p} : ${q}`, `Counts ${a} : ${b} flip, so CP : SP = ${p} : ${q}`, 'Same money on both sides, so the count ratio flips into the price ratio.'], ['Gap in parts', '' + h, `Gap = ${h}`, G ? 'SP is the bigger part, so it is a gain.' : 'SP is the smaller part, so it is a loss.'], ['Gap ÷ CP, as a %', Math.abs(A) + '%', `${frac(h, p)} = ${Math.abs(A)}%`, `Trap: divide by the CP part (${p}), not the SP part.`]],
+    x: ['Let CP of one = x', `SP of ${b} = ${a}x, so SP of one = ${a}x/${b}`, 'Profit = SP − CP', 'Profit ÷ x × 100'], w: [[100 * Math.abs(a - b) / a, `Divide by ${b} (the SP count), not ${a}.`], [Math.abs(a - b), 'That is only the gap in articles.']], ck: near(a * 100, b * (100 + A)) }; } },
+
+{ id: 'siamt', m: 'pct', f: 'part', T: 35, n: 'SI: two amounts, two times', tip: 'The gap in amount is pure interest for the gap in years.', g(r) {
+  const P = r.i(5, 60) * 200, R = r.i(4, 15), t = r.i(2, 4), T = t + r.i(2, 4), I = P * R / 100; if (!isI(I)) return null; const ask = r.i(0, 1), a = P + I * t, b = P + I * T;
+  const s = [[`Interest for ${T - t} year${T - t > 1 ? 's' : ''}`, inr(b - a), `${inr(b)} − ${inr(a)} = ${inr(b - a)}`], ['Interest for 1 year', inr(I), `1 year = ${inr(I)}`], ['Principal', inr(P), `${inr(a)} − ${t} × ${N(I)} = ${inr(P)}`]]; if (ask) s.push(['Rate', R + '%', `${N(I)} ÷ ${N(P)} = ${R}%`]);
+  if (ask) s.unshift(['They ask only for a %. What can you ignore?', 'Nothing', 'Ignore nothing here. Both amounts and both times are used.', 'Always check, but do not force it. Here the sum itself is hidden inside the amounts.', ['The first amount', 'The second amount', 'The years']]);
+  return { q: `A sum at simple interest amounts to ${inr(a)} in ${t} years and ${inr(b)} in ${T} years. What is the ${ask ? 'rate of interest' : 'sum'}?`, a: ask ? R : P, u: ask ? '%' : '₹', s,
+    h: ['Same sum, same rate. The extra amount is only the extra years of interest.', 'Simple interest is equal every year, so divide.', `Take away all ${t} years of interest from the first amount.`, 'Compare one year of interest with the sum, not with the amount.'],
+    x: ['Let sum = P, rate = R', `P + P×R×${t}/100 = ${N(a)}`, `P + P×R×${T}/100 = ${N(b)}`, 'Subtract, then substitute back'], w: ask ? [[100 * I / a, 'Rate is on the principal, not on the amount.'], [100 * (b - a) / P, `That is the interest for ${T - t} years.`]] : [[a - I, `Take away interest for all ${t} years.`], [a - (b - a), `Take away ${t} years of interest, not ${T - t}.`]], ck: near(P + P * R * t / 100, a) && near(P + P * R * T / 100, b) }; } },
+
+{ id: 'cidiff', m: 'pct', f: 'frac', T: 20, n: 'CI − SI for 2 years', tip: 'Difference = P × (rate as a fraction)².', g(r) {
+  const R = r.p([4, 5, 8, 10, 12, 15, 20, 25]), k = gcd(R, 100), a = R / k, b = 100 / k, P = r.i(2, 80) * 250, D = P * a * a / (b * b); if (!isI(D) || D < 4) return null;
+  return { q: `The difference between compound interest and simple interest on a sum for 2 years at ${R}% per annum is ${inr(D)}. What is the sum?`, a: P, u: '₹',
+    s: [[`${R}% as a fraction`, frac(a, b), `${R}% = ${frac(a, b)}`], ['Square it', frac(a * a, b * b), `Difference = ${frac(a * a, b * b)} of the sum`], [`${frac(a * a, b * b)} of the sum = ${inr(D)}. Sum?`, inr(P), `${inr(D)} × ${b * b}${a > 1 ? '/' + a * a : ''} = ${inr(P)}`]],
+    h: ['For 2 years, CI − SI depends only on the square of the rate. So write the rate as a fraction.', 'Square top and bottom.', `Trap: use the squared fraction, not ${frac(a, b)}. Flip it and multiply.`],
+    x: ['Let sum = P', `CI = P × (1 + ${R}/100)² − P`, `SI = P × ${R} × 2/100`, `CI − SI = ${N(D)}, solve`], w: [[D * b / a, 'The fraction must be squared.'], [D * b * b / a / a / 2, 'No need to halve. The formula is P × r².']], ck: near(P * ((1 + R / 100) ** 2 - 1) - P * R * 2 / 100, D) }; } },
+
+{ id: 'cifromsi', m: 'pct', f: 'frac', T: 20, n: 'SI given, find CI', tip: 'CI = SI + interest on the first year\'s interest. The principal is not needed.', g(r) {
+  const R = r.p([4, 5, 6, 8, 10, 12, 15, 20]), y = r.i(4, 90) * 50, e = y * R / 100, S = 2 * y; if (!isI(e)) return null;
+  return { q: `The simple interest on a sum for 2 years at ${R}% per annum is ${inr(S)}. What is the compound interest on the same sum for the same time and rate?`, a: S + e, u: '₹',
+    s: [['Interest for one year', inr(y), `One year = ${inr(y)}`, 'Do not hunt for the principal. SI is the same every year, so just halve it.'], [`${R}% of that`, inr(e), of(R, y), `CI only adds interest on the first year's interest. ${hintOf(R, y)}`], ['Add to SI', inr(S + e), `${N(S)} + ${N(e)} = ${inr(S + e)}`, 'Add it once, not twice.']],
+    x: ['Let sum = P', `P × ${R} × 2/100 = ${N(S)}, find P`, `CI = P × (1 + ${R}/100)² − P`], w: [[S + 2 * e, 'Interest on interest is earned only on the first year\'s interest.'], [e, 'That is only the extra part.'], [S + e / 2, 'Take the rate on one full year of interest.']], ck: near(y * 100 / R * ((1 + R / 100) ** 2 - 1), S + e) }; } },
+
+/* ---------- ratio and balance ---------- */
+{ id: 'agec', m: 'rat', f: 'same', T: 35, n: 'Ages: ratio now and later', tip: 'The age gap never changes. Make the gap equal in both ratios.', g(r) {
+  const A = r.i(12, 60), B = r.i(12, 60), n = r.i(3, 15), f = r.i(0, 2) ? 1 : -1, g1 = gcd(A, B), a2 = A + f * n, b2 = B + f * n; if (A === B || Math.min(a2, b2) < 5) return null;
+  const g2 = gcd(a2, b2), p = A / g1, q = B / g1, c = a2 / g2, d = b2 / g2; if (Math.max(p, q, c, d) > 12) return null;
+  const e = Math.abs(p - q), h = Math.abs(c - d), Lx = lcm(e, h), k = Lx / e, j = Lx / h, sh = Math.abs(c * j - p * k), one = Math.abs(A - B) / Lx;
+  return { q: `The present ages of Asha and Bina are in the ratio ${p} : ${q}. ${f > 0 ? `After ${n} years the ratio will be` : `${n} years ago the ratio was`} ${c} : ${d}. What is Asha's present age?`, a: A, u: ' years',
+    s: [['Gaps inside the two ratios', `${e} and ${h}`, `Gaps are ${e} and ${h}`], ['Scale to equal gaps. The present ratio becomes', `${p * k} : ${q * k}`, `Now ${p * k} : ${q * k}, ${f > 0 ? 'later' : 'earlier'} ${c * j} : ${d * j}`], [`Asha moves from ${p * k} to ${c * j} parts in ${n} years. One part?`, pl(one, 'year'), `${sh} part${sh > 1 ? 's' : ''} = ${n} years, so 1 part = ${pl(one, 'year')}`], ['Asha now', A + ' years', `${p * k} × ${one} = ${A} years`]],
+    h: ['Both people grow equally, so the age gap never changes. Look at the gaps first.', k === 1 ? `Make both gaps ${Lx}. The present ratio is already there.` : `Make both gaps ${Lx}. Multiply the present ratio by ${k}.`, 'With equal gaps, the parts now mean the same thing in both ratios. See how far Asha moves.', 'Trap: they want the present age, so use the present ratio.'],
+    x: [`Let ages = ${p}x and ${q}x`, `(${p}x ${f > 0 ? '+' : '−'} ${n})/(${q}x ${f > 0 ? '+' : '−'} ${n}) = ${c}/${d}`, 'Cross-multiply', `Solve x, then find ${p}x`],
+    w: [[B, 'That is Bina\'s age.'], [a2, `That is Asha's age ${f > 0 ? 'after' : 'before'} ${n} years.`]], ck: ratio(A, B) === ratio(p, q) && ratio(A + f * n, B + f * n) === ratio(c, d) }; } },
+
+{ id: 'ages', m: 'rat', f: 'part', T: 25, n: 'Ages: sum now, ratio then', tip: 'Shift the total to the year of the ratio. Two people means 2 × years.', g(r) {
+  const p = r.i(2, 9), q = r.i(2, 9), k = r.i(3, 9), n = r.i(3, 10), S = (p + q) * k + 2 * n, A = p * k + n; if (p === q || gcd(p, q) > 1 || A > 75 || A < 20) return null;
+  return { q: `The sum of the present ages of a man and his friend is ${S} years. ${n} years ago their ages were in the ratio ${p} : ${q}. What is the man's present age?`, a: A, u: ' years',
+    s: [[`Sum of ages ${n} years ago`, '' + (S - 2 * n), `${S} − 2 × ${n} = ${S - 2 * n}`], ['One part', '' + k, `${S - 2 * n} ÷ ${p + q} = ${k}`], [`The man then`, '' + p * k, `${p} × ${k} = ${p * k}`], ['The man now', A + ' years', `${p * k} + ${n} = ${A} years`]],
+    h: [`Trap: both people were ${n} years younger, so take off ${n} twice.`, `Now the ratio and the sum are of the same year. ${p} + ${q} = ${p + q} parts.`, 'Scale his part.', 'Bring him back to the present.'],
+    x: [`Let ages then = ${p}x and ${q}x`, `(${p}x + ${n}) + (${q}x + ${n}) = ${S}`, 'Solve x', `Present age = ${p}x + ${n}`], w: [[p * k, `That was his age ${n} years ago.`], [S - A, 'That is the friend\'s age.'], [(S - n) * p / (p + q) + n, 'Both people were younger, so take off the years twice.'], [S * p / (p + q), 'The ratio does not apply to the present sum.']], ck: ratio(A - n, S - A - n) === ratio(p, q) }; } },
+
+{ id: 'incexp', m: 'rat', f: 'same', T: 40, n: 'Income, expense, equal saving', tip: 'Savings are equal, so the income gap equals the expense gap.', g(r) {
+  const a = r.i(3, 11), b = r.i(2, a - 1), c = r.i(3, 11), d = r.i(1, c - 1), h = lcm(a - b, c - d), k = h / (a - b), j = h / (c - d), s = a * k - c * j; if (gcd(a, b) > 1 || gcd(c, d) > 1 || s <= 0 || a * k > 40 || a === c) return null;
+  const v = r.p([500, 1000, 1500, 2000, 2500, 3000]), A = a * k * v; if (A > 99000) return null;
+  return { q: `The incomes of A and B are in the ratio ${a} : ${b} and their expenditures are in the ratio ${c} : ${d}. If each saves ${inr(s * v)}, what is A's income?`, a: A, u: '₹',
+    s: [['Gaps in the two ratios', `${a - b} and ${c - d}`, `Gaps are ${a - b} and ${c - d}`], ['Make the gaps equal. Income ratio becomes', `${a * k} : ${b * k}`, `Income ${a * k} : ${b * k}, expense ${c * j} : ${d * j}`], ['A saves how many parts?', '' + s, `${a * k} − ${c * j} = ${s} part${s > 1 ? 's' : ''} = ${inr(s * v)}`], ['A\'s income', inr(A), `${a * k} × ${N(v)} = ${inr(A)}`]],
+    h: ['Savings are equal, so the income gap in rupees equals the expense gap in rupees.', k === 1 ? `Make both gaps ${h}. The income ratio is already there.` : `Make both gaps ${h}. Multiply the income ratio by ${k}.`, 'Now income and expense are in the same parts, so you can subtract straight.', `Multiplier: ${s} part${s > 1 ? 's' : ''} = ${inr(s * v)}, so 1 part = ${inr(v)}. Scale A's income.`],
+    x: [`Incomes ${a}x, ${b}x and expenses ${c}y, ${d}y`, `${a}x − ${c}y = ${N(s * v)}`, `${b}x − ${d}y = ${N(s * v)}`, 'Solve two equations for x and y'], w: [[b * k * v, 'That is B\'s income.'], [c * j * v, 'That is A\'s expenditure.'], [a * s * v, 'The saving is not one part of the income ratio.']], ck: near(A - s * v, c * (b * k * v - s * v) / d) }; } },
+
+{ id: 'coins', m: 'rat', f: 'part', T: 25, n: 'Coins and notes in a ratio', tip: 'Turn the count ratio into a value ratio, then divide the total.', g(r) {
+  const D = r.p([[1, 2, 5], [2, 5, 10], [5, 10, 20], [10, 20, 50]]), a = [r.i(1, 8), r.i(1, 8), r.i(1, 8)], k = r.i(4, 30), v = a.map((x, i) => x * D[i]), T = v[0] + v[1] + v[2], i = r.i(0, 2); if (new Set(a).size < 3 || gcd(gcd(a[0], a[1]), a[2]) > 1) return null;
+  const w = D[0] >= 10 ? 'notes' : 'coins';
+  return { q: `A bag has ₹${D[0]}, ₹${D[1]} and ₹${D[2]} ${w} in the ratio ${a.join(' : ')}. The total value is ${inr(T * k)}. How many ₹${D[i]} ${w} are there?`, a: a[i] * k, u: '',
+    s: [['Value of one set', inr(T), `${v.join(' + ')} = ${inr(T)} per set`], ['Number of sets', '' + k, `${N(T * k)} ÷ ${T} = ${k}`], [`₹${D[i]} ${w}`, '' + a[i] * k, `${a[i]} × ${k} = ${a[i] * k}`]],
+    h: ['Trap: the ratio is of counts, but the total is in rupees. Turn one set into rupees first.', 'How many such sets make the total?', 'Scale the count part, not the value part.'],
+    x: [`Let the numbers be ${a[0]}x, ${a[1]}x, ${a[2]}x`, `${v[0]}x + ${v[1]}x + ${v[2]}x = ${N(T * k)}`, `Solve x, then ${a[i]}x`], w: [[T * k * a[i] / (a[0] + a[1] + a[2]), 'The ratio is of counts, not of value.'], [k, 'That is the number of sets.'], [v[i] * k, 'That is the value in rupees, not the count.'], [a[(i + 1) % 3] * k, 'That is the count of another denomination.']], ck: near(a.reduce((x, y, z) => x + y * k * D[z], 0), T * k) }; } },
+
+{ id: 'partn', m: 'rat', f: 'mt', T: 35, n: 'Partner joins later', tip: 'Reduce money, reduce months, multiply across, then find the 1-part multiplier.', g(r) {
+  const X = r.i(4, 30) * 1000, Y = r.i(4, 30) * 1000, m = r.p([2, 3, 4, 6, 8, 9]), g = gcd(X, Y), t = 12 - m, h = gcd(12, t), a = X / g * 12 / h, b = Y / g * t / h, z = gcd(a, b), p = a / z, q = b / z; if (X === Y || p + q > 24 || X / g > 9 || Y / g > 9) return null;
+  const v = r.i(3, 40) * 100, P = (p + q) * v, A = q * v, askR = r.i(0, 2) === 0, st = `A starts a business with ${inr(X)}. After ${m} months B joins with ${inr(Y)}.`;
+  const s = [['Capital ratio A : B', ratio(X, Y), `Capital ${ratio(X, Y)}`, 'Drop the zeros and reduce. No big multiplications.'], ['Months ratio A : B', ratio(12, t), `Months 12 : ${t} = ${ratio(12, t)}`, `Trap: "after ${m} months" is the gap. B's money works for 12 − ${m}.`], ['Multiply across for the profit ratio', `${p} : ${q}`, `Profit ${p} : ${q}`, 'Cancel crosswise before multiplying.']];
+  const x = [`A = ${N(X)} × 12 = ${N(X * 12)}`, `B = ${N(Y)} × ${t} = ${N(Y * t)}`, 'Reduce the big numbers'];
+  if (askR) return { q: `${st} The profit at the end of the year is ${inr(P)}. In what ratio will A and B share it?`, a: `${p} : ${q}`, s: [ig('a ratio', inr(P) + ' profit', [m + ' months', 'The two capitals', 'Nothing, all is needed'], 'The sharing ratio does not depend on how big the profit is.'), ...s], x, w: [[ratio(X, Y), 'B\'s money worked for fewer months. Time was left out.'], [`${q} : ${p}`, 'That is B to A.'], [ratio(X * 12, Y * m), `B's money worked for ${t} months, not ${m}.`]], ck: near(p / q, X * 12 / (Y * t)) };
+  return { q: `${st} If the profit at the end of the year is ${inr(P)}, what is B's share?`, a: A, u: '₹',
+    s: [...s, [`${p + q} parts = ${inr(P)}. The multiplier?`, inr(v), `${inr(P)} ÷ ${p + q} = ${inr(v)}`, 'Add the parts, then find what one part is worth.'], [`B's share = ${q} part${q > 1 ? 's' : ''}`, inr(A), `${q} × ${N(v)} = ${inr(A)}`, 'Check whose share they want before you mark it.']], x: [...x, 'Divide the profit'],
+    w: [[P - A, 'That is A\'s share.'], [P * Y / (X + Y), 'B\'s money worked for fewer months. Time was left out.'], [P * Y * m / (X * 12 + Y * m), `B's money worked for ${t} months, not ${m}.`]], ck: near((P - A) / A, X * 12 / (Y * t)) }; } },
+
+{ id: 'partwd', m: 'rat', f: 'mt', T: 45, n: 'Partner adds or withdraws', tip: 'Work in thousands. Break that partner into two blocks, then find the multiplier.', g(r) {
+  const x = r.i(2, 9), y = r.i(2, 9), y2 = r.i(1, 10), m = r.p([3, 4, 6, 8]), a = 12 * x, b = y * m + y2 * (12 - m), z = gcd(a, b), p = a / z, q = b / z; if (y === y2 || p + q > 30 || p === q) return null;
+  const v = r.i(3, 40) * 100, P = (p + q) * v, A = p * v, ch = Math.abs(y2 - y) * 1000;
+  return { q: `A and B invest ${inr(x * 1000)} and ${inr(y * 1000)} in a business. After ${m} months B ${y2 > y ? 'adds' : 'withdraws'} ${inr(ch)}. Out of a year's profit of ${inr(P)}, what is A's share?`, a: A, u: '₹',
+    s: [['A\'s units (thousands × months)', '' + a, `A = ${x} × 12 = ${a}`, 'Drop the thousands. A never changes, so it is one clean block of 12 months.'], ['B\'s units in two blocks', '' + b, `B = ${y} × ${m} + ${y2} × ${12 - m} = ${b}`, `Trap: after the change B has ${y2} thousand in the business, not ${ch / 1000}.`], ['Profit ratio A : B', `${p} : ${q}`, `${a} : ${b} = ${p} : ${q}`, 'Reduce before you touch the profit.'], [`${p + q} parts = ${inr(P)}. The multiplier?`, inr(v), `${inr(P)} ÷ ${p + q} = ${inr(v)}`, 'One part first, then scale.'], [`A's share = ${p} part${p > 1 ? 's' : ''}`, inr(A), `${p} × ${N(v)} = ${inr(A)}`, 'They want A, not B.']],
+    x: [`A = ${N(x * 1000)} × 12`, `B = ${N(y * 1000)} × ${m} + ${N(y2 * 1000)} × ${12 - m}`, 'Reduce the big numbers', 'Divide the profit'], w: [[P - A, 'That is B\'s share.'], [P * x / (x + y), 'B\'s change of capital was left out.'], [P * a / (a + y * m + Math.abs(y2 - y) * (12 - m)), `After the change B has ${inr(y2 * 1000)} in the business, not ${inr(ch)}.`]], ck: near(A / (P - A), x * 12 / (y * m + y2 * (12 - m))) }; } },
+
+{ id: 'allig', m: 'rat', f: 'allig', T: 40, n: 'Mixing two prices', tip: 'Bring SP down to CP first, then take the gaps in reverse.', g(r) {
+  const p = r.i(20, 80), q = p + r.i(5, 40), M = r.i(p + 1, q - 1), g = r.p([10, 20, 25, 50, 5]), S = M * (100 + g) / 100, a = q - M, b = M - p, z = gcd(a, b), c = a / z, d = b / z, k = r.i(2, 15), askR = r.i(0, 2) === 0; if (!isI(S) || c > 9 || d > 9 || c === d) return null;
+  const F = frac(100, 100 + g), s = [['Cost price of the mixture', inr(M), `${talk(g)}, so CP = ${F} of ${inr(S)} = ${inr(M)}`, `Trap: ${inr(S)} is a selling price and the cross needs cost. ${g}% profit means SP is ${frac(100 + g, 100)} of CP, so take ${F} of it.`], [`Gaps from ${M}, taken in reverse`, `${a} : ${b}`, `(${q} − ${M}) : (${M} − ${p}) = ${a} : ${b}`, 'The cheaper rice gets the gap of the dearer one. That is the reverse ratio.'], ['Cheaper : dearer, reduced', `${c} : ${d}`, `Ratio = ${c} : ${d}`, 'Reduce it if you can.']];
+  const w = [[askR ? `${d} : ${c}` : d * k * d / c, 'The cross is upside down. The cheaper part gets (dearer − mean).']];
+  if (askR) return { q: `In what ratio must rice at ${inr(p)} per kg be mixed with rice at ${inr(q)} per kg, so that selling ${(c + d) * k} kg of the mixture at ${inr(S)} per kg gives a ${g}% profit?`, a: `${c} : ${d}`, s: [ig('a ratio', (c + d) * k + ' kg', [inr(p) + ' per kg', g + '% profit', 'Nothing, all is needed'], 'The ratio is the same for any quantity.'), ...s], x: ['Let the quantities be x and y kg', `Total cost = ${p}x + ${q}y`, `${N(S)}(x + y) = ${(100 + g) / 100} × cost`, 'Solve for x/y'], w: S < q ? [...w, [ratio(q - S, S - p), 'You used the selling price as the mean. Take out the profit first.']] : w, ck: near((p * c + q * d) * (1 + g / 100), S * (c + d)) };
+  return { q: `How many kg of rice at ${inr(p)} per kg must be mixed with ${d * k} kg of rice at ${inr(q)} per kg, so that selling the mixture at ${inr(S)} per kg gives a ${g}% profit?`, a: c * k, u: ' kg',
+    s: [...s, [`Dearer rice: ${d} part${d > 1 ? 's' : ''} = ${d * k} kg. One part?`, k + ' kg', `1 part = ${k} kg`, 'Match the known quantity with its own part.'], [`Cheaper rice = ${c} part${c > 1 ? 's' : ''}`, c * k + ' kg', `${c} × ${k} = ${c * k} kg`, 'Scale by the same multiplier.']],
+    x: ['Let the cheaper rice = x kg', `Total cost = ${p}x + ${q * d * k}`, `Total SP = ${S}(x + ${d * k})`, `SP = ${(100 + g) / 100} × cost, solve`], w: [...w, [(q - S) > 0 && S > p ? d * k * (q - S) / (S - p) : NaN, 'You used the selling price as the mean. Take out the profit first.'], [(c + d) * k, 'That is the total mixture.']], ck: near((p * c * k + q * d * k) * (1 + g / 100), S * (c + d) * k) }; } },
+
+{ id: 'mixadd', m: 'rat', f: 'same', T: 25, n: 'Add water, ratio changes', tip: 'Milk does not change. Match the milk term in both ratios.', g(r) {
+  const a = r.i(2, 9), b = r.i(1, 8), c = r.i(1, 9), d = r.i(1, 9), L2 = lcm(a, c), k = L2 / a, j = L2 / c, x = d * j - b * k, u = r.i(1, 9); if (gcd(a, b) > 1 || gcd(c, d) > 1 || x <= 0 || L2 > 40) return null; const V = (a + b) * k * u; if (V > 240 || x * u > V || V < 15) return null;
+  return { q: `A ${V}-litre mixture has milk and water in the ratio ${a} : ${b}. How many litres of water must be added to make the ratio ${c} : ${d}?`, a: x * u, u: ' litres',
+    s: [['Which quantity does not change?', 'Milk', 'Milk stays the same'], ['Match the milk. The old ratio becomes', `${a * k} : ${b * k}`, `Old ${a * k} : ${b * k}, new ${c * j} : ${d * j}`], ['Water added, in parts', '' + x, `${d * j} − ${b * k} = ${x}`], ['One part = total ÷ old parts', u + (u > 1 ? ' litres' : ' litre'), `${V} ÷ ${(a + b) * k} = ${u}`], ['Water added', x * u + ' litres', `${x} × ${u} = ${x * u} litres`]],
+    h: ['Only water is poured in. Spot what stays constant.', `Make the milk term ${a * k} in both ratios.`, 'Milk is matched now, so compare only the water terms.', 'The litres given are for the old mixture, so use the old parts.', 'They ask for water added, not total water.'],
+    x: [`Milk = ${a * k * u}, water = ${b * k * u}`, 'Let water added = x', `${a * k * u}/(${b * k * u} + x) = ${c}/${d}`, 'Cross-multiply, solve'], w: [[d * j * u, 'That is all the water now, not what was added.'], [b * k * u, 'That is the water at the start.'], [a * k * u, 'That is the milk.']], ck: ratio(a * k * u, b * k * u + x * u) === ratio(c, d) }; } },
+
+{ id: 'repl', m: 'rat', f: 'keep', T: 25, n: 'Draw out and replace', tip: 'Milk left = total × (kept fraction) for every round.', g(r) {
+  const f = r.p([3, 4, 5, 8, 10, 6]), n = r.p([2, 2, 3]), V = f ** n * r.i(1, 6); if (V > 320 || V < 16) return null; const x = V / f, A = Math.round(V * ((f - 1) / f) ** n), P = 100 * ((f - 1) / f) ** n, ask = r.i(0, isI(P) ? 2 : 1), a = ask === 2 ? Math.round(P) : ask ? V - A : A, K = frac((f - 1) ** n, f ** n);
+  const s = [['Fraction taken out each time', '1/' + f, `${x}/${V} = 1/${f}`, 'Turn the litres into a fraction once, then forget them.'], ['Fraction of milk kept each time', `${f - 1}/${f}`, `Keeps ${f - 1}/${f}`, 'Track the milk that stays, not what goes out.'], [`Kept after ${n} rounds`, K, `(${f - 1}/${f})${n === 2 ? '²' : '³'} = ${K}`, `Trap: round 2 takes out a mixture, not pure milk. So multiply, never subtract ${x} again.`]];
+  if (ask === 2) s.unshift(['They ask only for a %. What can you ignore?', 'Nothing yet', 'Ignore nothing yet. Use both litre figures once for the fraction, then drop them.', 'Check before you drop anything. The two litre figures together give the fraction taken out.', [V + ' litres', N(x) + ' litres', 'The number of rounds']]);
+  if (ask === 2) s.push(['As a %', a + '%', `${K} = ${a}%`, 'Convert the fraction straight to a %.']); else { s.push(['Milk left', A + ' litres', `${V} × ${K} = ${A} litres`, 'Divide first, then multiply.']); if (ask) s.push(['Water now', a + ' litres', `${V} − ${A} = ${a} litres`, 'The vessel is always full, so the rest is water.']); }
+  return { q: `A vessel holds ${V} litres of pure milk. ${N(x)} litres are taken out and replaced with water. This is done ${n === 2 ? 'twice' : 'three times'} in all. ${ask === 2 ? 'What per cent of the vessel is milk now?' : `How much ${ask ? 'water' : 'milk'} is in the vessel now?`}`, a, u: ask === 2 ? '%' : ' litres', s,
+    x: [`After round 1: milk ${V - x}, water ${x}`, `Round 2 removes milk in the ratio ${V - x} : ${x}`, 'Work out each amount again', ...(n > 2 ? ['Repeat for round 3'] : [])], w: ask === 2 ? [[100 - 100 * n / f, 'Later rounds take out a mixture, not pure milk.'], [100 - a, 'That is the water.']] : [[ask ? n * x : V - n * x, `Later rounds take out a mixture, not ${x} litres of pure milk.`], [ask ? A : V - A, `That is the ${ask ? 'milk' : 'water'}.`]], ck: (() => { let m = V; for (let i = 0; i < n; i++) m -= x * m / V; return near(ask === 2 ? 100 * m / V : ask ? V - m : m, a); })() }; } },
+
+{ id: 'mixtwo', m: 'rat', f: 'same', T: 35, n: 'Two mixtures poured together', tip: 'Ignore price and litres. Make both totals equal (LCM), then add part by part.', g(r) {
+  const a = r.i(1, 9), b = r.i(1, 9), c = r.i(1, 9), d = r.i(1, 9), m = r.i(1, 4), n = r.i(1, 4), t = a + b, z = c + d, h = lcm(t, z), R = r.i(8, 14) * 5; if (gcd(a, b) > 1 || gcd(c, d) > 1 || gcd(m, n) > 1 || h > 60 || (a === c && b === d)) return null;
+  const M = m * a * h / t + n * c * h / z, W = (m + n) * h - M, A = ratio(M, W); if (A.length > 7 || M === W) return null;
+  return { q: `Pure milk costs ${inr(R)} per litre. Two vessels hold milk and water in the ratios ${a} : ${b} and ${c} : ${d}. If their contents are mixed in the ratio ${m} : ${n}, what is the ratio of milk to water in the new mixture?`, a: A,
+    s: [ig('a ratio', inr(R) + ' per litre', [`${a} : ${b}`, `${m} : ${n}`, 'Nothing, all is needed'], 'Price has no role in milk : water.'), [`Totals are ${t} and ${z}. Common total`, '' + h, `LCM = ${h}`, 'Trap: you cannot add two ratios while their totals differ. Make the totals equal first.'], ['Milk in each, out of ' + h, `${a * h / t} and ${c * h / z}`, `Milk ${a * h / t} and ${c * h / z}, out of ${h}`, `Scale the first ratio by ${h / t} and the second by ${h / z}.`], [`Milk after taking them ${m} : ${n}`, '' + M, `${m} × ${a * h / t} + ${n} × ${c * h / z} = ${M}, out of ${(m + n) * h}`, m === n ? 'Equal quantities, so just add.' : 'Now use the mixing ratio as weights.'], ['Milk : water', A, `${M} : ${W}${ratio(M, W) === `${M} : ${W}` ? '' : ' = ' + A}`, `Water is ${(m + n) * h} − ${M}. Then reduce.`]],
+    x: [`Take ${m}x and ${n}x litres`, `Milk = ${m}x × ${a}/${t} + ${n}x × ${c}/${z}`, `Water = ${m}x × ${b}/${t} + ${n}x × ${d}/${z}`, 'Divide and cancel x'], w: [[ratio(a + c, b + d), 'Ratios cannot be added directly. Their totals differ.'], [ratio(W, M), 'That is water to milk.'], [ratio(m * a + n * c, m * b + n * d), 'Make the two totals equal before adding.']], ck: near(M / W, (m * a / t + n * c / z) / (m * b / t + n * d / z)) }; } },
+
+/* ---------- work and pipes ---------- */
+{ id: 'twleave', m: 'wrk', f: 'lcm', T: 30, n: 'Together, then one leaves', tip: 'Leaves X days before the end: add his X days of work to the total, then divide by both.', g(r) {
+  const D = [8, 10, 12, 15, 16, 18, 20, 24, 25, 30, 36, 40, 45, 48, 60], a = r.p(D), b = r.p(D), T = lcm(a, b), x = T / a, y = T / b; if (a === b || T > 360) return null;
+  const s = [[`Total work = LCM of ${a} and ${b}`, '' + T, `Total = ${T} units`, 'Take the LCM as the job, so everyone\'s daily work is a whole number.'], ['A and B together, per day', '' + (x + y), `A = ${x}, B = ${y}, together ${x + y}`, `A does ${T} ÷ ${a} and B does ${T} ÷ ${b}.`]];
+  if (r.i(0, 2)) { const e = r.i(2, 10), E = T + e * x, t = E / (x + y); if (!isI(t) || t <= e || e >= a) return null;
+    return { q: `A can do a piece of work in ${a} days and B in ${b} days. They start together, but A leaves ${e} days before the work is completed. In how many days is the work finished?`, a: t, u: ' days',
+      s: [...s, [`Let A stay to the end. Extra work he adds in ${e} days`, '' + e * x, `A's extra = ${e} × ${x} = ${e * x}`, `Pretend A never left. He would do ${e} more days of work, so add it to the job.`], ['New total work', '' + E, `${T} + ${e * x} = ${E}`, 'Trap: add this, do not subtract it. Now both work till the last day.'], ['Days = new total ÷ both', t + ' days', `${E} ÷ ${x + y} = ${t} days`, 'Everyone works every day now, so it is one clean division.']],
+      x: ['Let the work finish in x days', `(x − ${e})/${a} + x/${b} = 1`, 'Take LCM of denominators', 'Solve x'], w: [[t - e, 'That is how long A worked.'], [(T - e * x) / (x + y), 'A\'s missing work must be added, not subtracted.'], [(T + e * y) / (x + y), 'A leaves, so add A\'s units, not B\'s.'], [T / (x + y), 'That is if A had never left.']], ck: near((t - e) / a + t / b, 1) }; }
+  const d = r.i(2, 12), l = T - (x + y) * d; if (l <= 0 || l % y) return null;
+  return { q: `A can do a piece of work in ${a} days and B in ${b} days. They work together for ${d} days, then A leaves. In how many more days will B finish the work?`, a: l / y, u: ' days',
+    s: [...s, [`Units left after ${d} days`, '' + l, `${T} − ${x + y} × ${d} = ${l}`, `They finish ${x + y} units a day for ${d} days. Take that away.`], ['Days for B', N(l / y) + ' days', `${l} ÷ ${y} = ${l / y} days`, 'Only B is left. They ask for more days, not the total.']],
+    x: ['Let B need x more days', `${d}/${a} + (${d} + x)/${b} = 1`, 'Take LCM of denominators', 'Solve x'], w: [[l / x, 'A has left. Divide by B\'s units.'], [l / (x + y), 'Only B is working now.'], [l / y + d, `That is B's total time. The question asks for more days after the ${d}.`]], ck: near(d / a + (d + l / y) / b, 1) }; } },
+
+{ id: 'twpair', m: 'wrk', f: 'lcm', T: 40, n: 'Work in pairs', tip: 'Add all three pairs, halve it, then subtract a pair.', g(r) {
+  const x = r.i(1, 8), y = r.i(1, 8), z = r.i(1, 8), W = r.p([60, 72, 120, 180, 240, 360]); if (new Set([x, y, z]).size < 3) return null; const p = W / (x + y), q = W / (y + z), s = W / (z + x), A = W / x; if (![p, q, s, A].every(isI) || p < 4 || q < 4 || s < 4 || A > 180) return null;
+  const T = lcm(lcm(p, q), s), k = W / T, S = (2 * (x + y + z)) / k; if (!isI(k) || S % 2) return null; const h = S / 2, e = T / q;
+  return { q: `A and B can do a job in ${p} days, B and C in ${q} days, and C and A in ${s} days. In how many days can A alone do it?`, a: A, u: ' days',
+    s: [['Total work = LCM', '' + T, `Total = ${T} units`], ['Add the three pair rates', '' + S, `${T / p} + ${T / q} + ${T / s} = ${S}`], ['A + B + C per day', '' + h, `Each person was counted twice, so ${S} ÷ 2 = ${h}`], ['A per day', '' + (h - e), `${h} − (B + C) ${e} = ${h - e}`], ['Days for A', A + ' days', `${T} ÷ ${h - e} = ${A} days`]],
+    h: ['LCM first, so each pair has a whole-number daily rate.', 'Add all three pair rates.', 'Trap: every person appears in two pairs. Halve it.', 'Remove the pair that does not have A.', 'Total work ÷ his rate.'],
+    x: [`1/a + 1/b = 1/${p}`, `1/b + 1/c = 1/${q}`, `1/c + 1/a = 1/${s}`, 'Add, halve, subtract fractions'], w: [[W / y, 'That is B alone.'], [W / z, 'That is C alone.'], [T / h, 'That is all three together.'], [T / (S - e), 'The sum of pairs counts everyone twice. Halve it first.']], ck: near(1 / A + (1 / p - 1 / A), 1 / p) && near((1 / p - 1 / A) + (1 / s - 1 / A), 1 / q) }; } },
+
+{ id: 'tweff', m: 'wrk', f: 'inv', T: 25, n: 'More efficient by %', tip: 'Efficiency ratio gives units per day. Days come out flipped.', g(r) {
+  const [a, b] = r.p([[1, 4], [1, 2], [1, 5], [2, 5], [3, 5], [1, 1], [3, 4], [1, 3], [1, 10]]), t = r.i(4, 36), e = a + b, W = (e + b) * t, ask = r.i(0, 1), A = ask ? W / e : W / b; if (!isI(A) || A > 120) return null;
+  return { q: `A is ${pct(a, b)} more efficient than B. Together they finish a work in ${t} days. In how many days can ${ask ? 'A' : 'B'} alone finish it?`, a: A, u: ' days',
+    s: [['Efficiency A : B', `${e} : ${b}`, `Efficiency ${e} : ${b}`], ['Total work = combined rate × days', '' + W, `${e + b} × ${t} = ${W} units`], [`Days for ${ask ? 'A' : 'B'} alone`, A + ' days', `${W} ÷ ${ask ? e : b} = ${A} days`]],
+    h: [a === b ? '100% more means double.' : `${pct(a, b)} is ${frac(a, b)}. So B is ${b} parts and A is ${a} more.`, 'Let the parts be units per day. Then the job is rate × days.', 'More efficient means fewer days. Divide by the right person\'s rate.'],
+    x: ['Let B take x days', `A takes x ÷ ${N(e / b)}`, `1/x + ${N(e / b)}/x = 1/${t}`, 'Solve x'], w: [[ask ? W / b : W / e, `That is ${ask ? 'B' : 'A'} alone.`], [2 * t, 'They are not equally fast.']], ck: near((ask ? 1 / A + b / e / A : 1 / A + e / b / A) * t, 1) }; } },
+
+{ id: 'twalt', m: 'wrk', f: 'lcm', T: 35, n: 'Alternate days', tip: 'Units in a 2-day cycle, count full cycles, then finish the rest.', g(r) {
+  const D = [6, 8, 9, 10, 12, 15, 16, 18, 20, 24, 30, 36], a = r.p(D), b = r.p(D), T = lcm(a, b), x = T / a, y = T / b, c = x + y, k = Math.floor(T / c), l = T - k * c; if (a === b || T > 200 || (l && l !== x)) return null; const A = 2 * k + (l ? 1 : 0);
+  return { q: `A can do a work in ${a} days and B in ${b} days. They work on alternate days, starting with A. In how many days will the work be done?`, a: A, u: ' days',
+    s: [['Total work = LCM', '' + T, `Total = ${T} units, A = ${x}, B = ${y}`], ['Units in one 2-day cycle', '' + c, `${x} + ${y} = ${c}`], ['Full cycles that fit', '' + k, `${T} ÷ ${c} gives ${k} cycles = ${2 * k} days`], ['Units left', '' + l, l ? `${l} left, and A does exactly ${x} the next day` : 'Nothing left'], ['Total days', A + ' days', `${2 * k}${l ? ' + 1' : ''} = ${A} days`]],
+    h: ['LCM as the total work again.', 'They never work together, so think in blocks of two days.', 'How many full blocks fit? Do not round up.', 'See what is left after those blocks.', 'Trap: each block is 2 days. A starts the next block.'],
+    x: [`Two days' work = 1/${a} + 1/${b}`, 'Divide 1 by that fraction', 'Find the leftover fraction', 'Compare it with A\'s daily work'], w: [[T / c, 'That is the time if they worked together every day.'], [k, 'Each cycle is two days.'], [l ? 2 * k : 2 * k + 1, 'Check what is left after the full cycles.'], [2 * k + 2, 'Check what is left after the full cycles.']], ck: (() => { let w = 0, n = 0; while (w < 1 - 1e-9) { w += n % 2 ? 1 / b : 1 / a; n++; } return n === A; })() }; } },
+
+{ id: 'twmen', m: 'wrk', f: 'md', T: 25, n: 'Men leave or join midway', tip: 'Only the remaining days matter: men × days left ÷ new men.', g(r) {
+  const M = r.i(8, 60), D = r.i(10, 45), d = r.i(3, D - 4), k = r.i(2, 20) * r.p([1, -1]), n = M + k, A = M * (D - d) / n; if (n < 4 || !isI(A) || A > 60) return null;
+  return { q: `${M} men can finish a work in ${D} days. After ${d} days, ${Math.abs(k)} ${k > 0 ? 'more men join' : 'men leave'}. In how many more days will the work be finished?`, a: A, u: ' days',
+    s: [['Days left at the old strength', '' + (D - d), `${D} − ${d} = ${D - d} days`], ['Work left in man-days', '' + M * (D - d), `${M} × ${D - d} = ${M * (D - d)}`], ['Men working now', '' + n, `${M} ${k > 0 ? '+' : '−'} ${Math.abs(k)} = ${n}`], ['Days needed', A + ' days', `${M * (D - d)} ÷ ${n} = ${A} days`]],
+    h: ['Forget the days already worked. Look only at what is left.', 'Keep it as men × days.', 'Update the number of men.', 'Same work, new strength. They ask for more days, not the total.'],
+    x: ['Let x more days be needed', `${M} × ${D} = ${M} × ${d} + ${n} × x`, `${M * D} = ${M * d} + ${n}x`, 'Solve x'], w: [[M * D / n, `The first ${d} days of work were already done.`], [A + d, `That is the total time. The question asks for more days.`], [D - d, 'The number of men has changed.']], ck: near(M * d + n * A, M * D) }; } },
+
+{ id: 'twmw', m: 'wrk', f: 'md', T: 35, n: 'Men and women mixed', tip: '"a men or b women" means a man : woman = b : a in strength.', g(r) {
+  const a = r.i(3, 20), b = r.i(3, 24), D = r.i(6, 40), c = r.i(2, 18), e = r.i(2, 24), z = gcd(a, b), p = b / z, q = a / z, W = a * p * D, R = c * p + e * q, A = W / R; if (a === b || p > 6 || q > 6 || p > 3 * q || q > 3 * p || !isI(A) || A < 3) return null;
+  return { q: `${a} men or ${b} women can finish a work in ${D} days. In how many days will ${c} men and ${e} women finish it together?`, a: A, u: ' days',
+    s: [['Strength of 1 man : 1 woman', `${p} : ${q}`, `${a} men = ${b} women, so man : woman = ${p} : ${q}`], ['Total work', '' + W, `${a} × ${p} × ${D} = ${W} units`], [`${c} men + ${e} women per day`, '' + R, `${c} × ${p} + ${e} × ${q} = ${R}`], ['Days', A + ' days', `${W} ÷ ${R} = ${A} days`]],
+    h: ['Same work, so flip the counts to get the strength ratio.', 'Count everything in one unit, using the strength parts.', 'Convert the new group into the same units.', 'Total work ÷ daily units.'],
+    x: [`1 man = 1/${a * D} per day`, `1 woman = 1/${b * D} per day`, `${c}/${a * D} + ${e}/${b * D}`, 'Invert the fraction'], w: [[a * D / (c + e), 'Men and women are not equally strong.'], [a * q * D / (c * q + e * p), 'The strength ratio is upside down. Fewer men do the same work, so a man is stronger.']], ck: near(A * (c / (a * D) + e / (b * D)), 1) }; } },
+
+{ id: 'pleak', m: 'wrk', f: 'lcm', T: 20, n: 'Leak in the tank', tip: 'LCM = tank. The leak has negative efficiency.', g(r) {
+  const a = r.i(4, 30), b = a + r.i(1, 15), A = a * b / (b - a); if (!isI(A) || A > 200) return null; const T = lcm(a, b), x = T / a, y = T / b;
+  return { q: `A pipe can fill a tank in ${a} hours. Because of a leak it takes ${b} hours. In how many hours will the leak alone empty the full tank?`, a: A, u: ' hours',
+    s: [['Tank size = LCM', '' + T, `Tank = ${T} units`, 'Pick a tank size that both times divide.'], ['Net rate per hour, without and with the leak', `${x} and ${y}`, `+${x} without the leak, +${y} with it`, `${T} ÷ ${a} and ${T} ÷ ${b}.`], ['Efficiency of the leak', '−' + (x - y), `${y} − ${x} = −${x - y} per hour`, `Something pulls +${x} down to +${y}. Give the leak a minus sign.`], ['Time to empty', A + ' hours', `${T} ÷ ${x - y} = ${A} hours`, `The full tank is ${T} units. Trap: do not subtract the hours, only the rates.`]],
+    x: ['Let the leak empty it in x hours', `1/${a} − 1/x = 1/${b}`, `1/x = 1/${a} − 1/${b}`, 'Take LCM, invert'], w: [[b - a, 'That is only the delay.'], [T, 'That is the tank size in units.'], [a + b, 'Times do not add like this. Rates do.']], ck: near(1 / a - 1 / A, 1 / b) }; } },
+
+{ id: 'pthree', m: 'wrk', f: 'lcm', T: 30, n: 'Two fill, one empties', tip: 'Give the emptying pipe a minus sign.', g(r) {
+  const D = [6, 8, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60], a = r.p(D), b = r.p(D), c = r.p(D), T = lcm(lcm(a, b), c), x = T / a, y = T / b, z = T / c, n = x + y - z; if (new Set([a, b, c]).size < 3 || T > 360 || n <= 0 || T % n) return null;
+  return { q: `Pipes A and B can fill a tank in ${a} and ${b} minutes. Pipe C can empty it in ${c} minutes. If all three are opened together, in how many minutes will the empty tank be full?`, a: T / n, u: ' minutes',
+    s: [['Tank size = LCM', '' + T, `Tank = ${T} units`], ['Rates of A, B and C', `+${x}, +${y}, −${z}`, `A +${x}, B +${y}, C −${z}`], ['Net rate', '' + n, `${x} + ${y} − ${z} = ${n}`], ['Time', T / n + ' minutes', `${T} ÷ ${n} = ${T / n} minutes`]],
+    h: ['LCM of all three times.', 'Filling is plus, emptying is minus.', 'Trap: do not add the emptying pipe.', 'Tank ÷ net rate.'],
+    x: ['Let time = x', `x/${a} + x/${b} − x/${c} = 1`, 'Take LCM of three fractions', 'Solve x'], w: [[T / (x + y + z), 'C empties the tank. Its rate is negative.'], [T / (x + y), 'C was left out.']], ck: near(T / n * (1 / a + 1 / b - 1 / c), 1) }; } },
+
+{ id: 'twwage', m: 'wrk', f: 'lcm', T: 40, n: 'Wages by work done', tip: 'Pay follows units done, not days or heads.', g(r) {
+  const D = [6, 8, 10, 12, 15, 18, 20, 24, 30], a = r.p(D), b = r.p(D), n = r.i(2, 8), T = lcm(lcm(a, b), n), x = T / a, y = T / b, z = T / n - x - y; if (a === b || T > 180 || z <= 0) return null; const t = T / n, g = gcd(gcd(x, y), z), v = r.i(2, 30) * 50, W = t / g * v, A = z / g * v; if (W > 20000 || t / g > 30) return null;
+  return { q: `A can do a work in ${a} days and B in ${b} days. With C's help they finish it in ${n} days. If the total wage is ${inr(W)}, what is C's share?`, a: A, u: '₹',
+    s: [['Total work = LCM', '' + T, `Total = ${T} units`], ['A + B + C per day', '' + t, `${T} ÷ ${n} = ${t}`], ['C per day', '' + z, `${t} − ${x} − ${y} = ${z}`], ['C\'s share', inr(A), `${inr(W)} × ${z}/${t} = ${inr(A)}`]],
+    h: ['Include the days of the whole group in the LCM.', 'The three together finish it, so divide by those days.', 'C is whatever A and B do not cover.', 'Ignore the days now. Wages follow units, so take C\'s fraction of the wage.'],
+    x: [`C's one-day work = 1/${n} − 1/${a} − 1/${b}`, `Ratio 1/${a} : 1/${b} : C's fraction`, 'Clear the fractions', 'Divide the wage'], w: [[W * x / t, 'That is A\'s share.'], [W * y / t, 'That is B\'s share.'], [W / 3, 'Wages follow work done, not the number of people.']], ck: near(A / W, 1 - n / a - n / b) }; } },
+
+/* ---------- motion ---------- */
+{ id: 'tsdlate', m: 'mot', f: 'inv', T: 40, n: 'Late at one speed, early at other', tip: 'Speed ratio flipped = time ratio. The time gap is late + early.', g(r) {
+  const s = r.i(3, 60), t = r.i(4, 80), l = r.i(1, 12) * 5, e = r.i(1, 9) * 5, G = l + e; if (t <= s || t > 2 * s) return null; const z = gcd(s, t), p = s / z, q = t / z, D = s * t * G / (60 * (t - s)); if (!isI(D) || q > 9 || D < 2 || D > 60) return null; const one = G / (q - p), H = q * one;
+  if (!isI(one)) return null;
+  return { q: `Travelling at ${s} km/h, a man reaches office ${l} minutes late. At ${t} km/h he reaches ${e} minutes early. How far is his office?`, a: D, u: ' km',
+    s: [['Speed ratio', `${p} : ${q}`, `Speed ${p} : ${q}`], ['Time ratio (flip it)', `${q} : ${p}`, `Time ${q} : ${p}`], ['Time gap in minutes', '' + G, `${l} late + ${e} early = ${G} minutes`], [`Time taken at ${s} km/h`, H + ' minutes', `${q - p} part${q - p > 1 ? 's' : ''} = ${G}, so ${q} parts = ${H} minutes`], ['Distance', D + ' km', `${s} × ${H}/60 = ${D} km`]],
+    h: ['The distance is constant, so you only need the ratio of speeds.', 'Constant distance: flip it.', 'Trap: late and early are on opposite sides of the right time, so add.', `The gap in the time ratio is ${q - p} part${q - p > 1 ? 's' : ''}. Find one part, then scale.`, 'Minutes to hours: put it over 60 and cancel.'],
+    x: ['Let distance = x', `x/${s} − x/${t} = ${G}/60`, 'Take LCM', 'Solve x'], w: [[Math.abs(s * t * (l - e) / (60 * (t - s))), 'Late and early are on opposite sides of the right time. Add them.'], [H * s / 60 * p / q, `${s} km/h goes with the longer time, ${H} minutes.`]], ck: near((D / s - D / t) * 60, G) }; } },
+
+{ id: 'tsdfrac', m: 'mot', f: 'inv', T: 15, n: 'At a fraction of usual speed', tip: 'Speed p/q means time q/p. The extra part is the delay.', g(r) {
+  const q = r.i(3, 9), p = r.i(2, q - 1), k = r.i(2, 20), late = (q - p) * k; if (gcd(p, q) > 1) return null;
+  return { q: `Walking at ${p}/${q} of her usual speed, Meera is ${late} minutes late. What is her usual time?`, a: p * k, u: ' minutes',
+    s: [['Usual speed : today\'s speed', `${q} : ${p}`, `Speed ${q} : ${p}`], ['Usual time : today\'s time', `${p} : ${q}`, `Time ${p} : ${q}`], ['One part', k + ' minutes', `${q - p} part${q - p > 1 ? 's' : ''} = ${late}, so 1 part = ${k}`], ['Usual time', p * k + ' minutes', `${p} × ${k} = ${p * k} minutes`]],
+    h: ['Same road, so distance is constant. Write the two speeds as parts.', 'Flip it.', 'The delay is only the gap between the two times.', 'Trap: they want the usual time, not today\'s time.'],
+    x: ['Let usual speed = s, usual time = t', `s × t = ${p}/${q} s × (t + ${late})`, `${q}t = ${p}t + ${p * late}`, 'Solve t'], w: [[q * k, 'That is today\'s time.'], [late * p / q, 'The delay is the gap in parts, not the whole.'], [late, 'That is only the delay.']], ck: near(p * k * q, p * (p * k + late)) }; } },
+
+{ id: 'tsdavg', m: 'mot', f: 'inv', T: 20, n: 'Average speed, go and return', tip: 'Ignore the distance. Flip the speed ratio to get the time ratio.', g(r) {
+  const a = r.i(4, 24) * 5, b = r.i(4, 24) * 5, A = 2 * a * b / (a + b), g = gcd(a, b), p = a / g, q = b / g; if (a === b || !isI(A)) return null; const D = a * q * r.i(1, 3);
+  return { q: `A car goes ${D} km from P to Q at ${a} km/h and returns at ${b} km/h. What is its average speed for the whole trip?`, a: A, u: ' km/h',
+    s: [['Same distance both ways. What can you ignore?', D + ' km', `Ignore ${D} km. It cancels.`, 'Going and returning cover the same road, so its length has no effect on the average.', [a + ' km/h', b + ' km/h', 'Nothing, all is needed']], ['Speed ratio, going : returning', `${p} : ${q}`, `Speed ${p} : ${q}`, 'Reduce it first.'], ['Time ratio', `${q} : ${p}`, `Time ${q} : ${p}`, 'Distance is constant, so just flip the ratio.'], ['Distance one way, using those time parts', a * q + ' km', `${a} × ${q} = ${a * q} km each way`, `Say he takes ${q} hours going and ${p} hours returning.`], ['Total distance ÷ total time', A + ' km/h', `${2 * a * q} ÷ ${p + q} = ${A} km/h`, `Trap: it is not ${N((a + b) / 2)}. More time is spent at the slower speed.`]],
+    x: ['Let distance = x', `Time = x/${a} + x/${b}`, 'Average = 2x ÷ total time', 'x cancels'], w: [[(a + b) / 2, 'More time is spent at the slower speed, so it is not the simple average.']], ck: near(2 / (1 / a + 1 / b), A) }; } },
+
+{ id: 'trpole', m: 'mot', f: 'rel', T: 25, n: 'Train: pole and platform', tip: 'The extra seconds are spent only on the platform.', g(r) {
+  const v = r.i(2, 8) * 5, t = r.i(6, 24), e = r.i(5, 25), P = v * e, Ln = v * t, ask = r.i(0, 1), K = v * 18 / 5;
+  return { q: `A train crosses a pole in ${t} seconds and a ${P} m long platform in ${t + e} seconds. What is the ${ask ? 'speed' : 'length'} of the train?`, a: ask ? K : Ln, u: ask ? ' km/h' : ' m',
+    s: [['Extra time for the platform', e + ' seconds', `${t + e} − ${t} = ${e} seconds`], ['Speed in m/s', v + ' m/s', `${P} ÷ ${e} = ${v} m/s`], ask ? ['Speed in km/h', K + ' km/h', `${v} × 18/5 = ${K} km/h`] : ['Train length', Ln + ' m', `${v} × ${t} = ${Ln} m`]],
+    h: ['At the pole the train covers itself. At the platform it covers itself plus the platform.', 'So the extra seconds are spent on the platform alone.', ask ? '18 km/h is 5 m/s, so multiply by 18/5.' : 'Go back to the pole. That time covers just the train.'],
+    x: ['Let length = x', `Speed = x/${t}`, `(x + ${P})/${t + e} = x/${t}`, 'Cross-multiply, solve'], w: ask ? [[v, 'That is in m/s. The options are in km/h.'], [P / (t + e) * 3.6, `In ${t + e} seconds it covers the platform and its own length.`]] : [[P * t / (t + e), `In ${t + e} seconds it covers platform + train, not just the platform.`], [Ln + P, 'That includes the platform.'], [P, 'That is the platform.']], ck: near((Ln + P) / (t + e), Ln / t) }; } },
+
+{ id: 'trtwo', m: 'mot', f: 'rel', T: 30, n: 'Two trains crossing', tip: 'Opposite: add speeds. Same way: subtract. Always add the lengths.', g(r) {
+  const o = r.i(0, 1), s = r.i(6, 24) * 6, t = r.i(4, 20) * 6, R = o ? s + t : s - t, v = R * 5 / 18, l = r.i(10, 40) * 10, m = r.i(10, 40) * 10, A = (l + m) / v; if (R <= 0 || !isI(v) || !isI(A) || A > 120 || s > 130) return null;
+  return { q: `Two trains ${l} m and ${m} m long run at ${s} km/h and ${t} km/h on parallel tracks in ${o ? 'opposite directions' : 'the same direction'}. In how many seconds will ${o ? 'they cross each other' : 'the faster train pass the slower one'}?`, a: A, u: ' seconds',
+    s: [['Relative speed in km/h', R + ' km/h', `${s} ${o ? '+' : '−'} ${t} = ${R} km/h`], ['In m/s', v + ' m/s', `${R} × 5/18 = ${v} m/s`], ['Distance to cover', l + m + ' m', `${l} + ${m} = ${l + m} m`], ['Time', A + ' seconds', `${l + m} ÷ ${v} = ${A} seconds`]],
+    h: [o ? 'Coming towards each other, so add.' : 'Same direction, so subtract.', 'Lengths are in metres. 18 km/h is 5 m/s.', 'Trap: both trains have to clear, so add the two lengths.', 'Length ÷ relative speed.'],
+    x: ['Convert each speed to m/s', 'Let time = x', `Both trains' distances in x seconds ${o ? 'add' : 'differ by'} ${l + m} m`, 'Solve x'], w: [[(l + m) / ((o ? Math.abs(s - t) : s + t) * 5 / 18 || NaN), `${o ? 'Opposite directions: add' : 'Same direction: subtract'} the speeds.`], [Math.max(l, m) / v, 'Both lengths must be covered.']], ck: near(A * v, l + m) && near(v * 3.6, R) }; } },
+
+{ id: 'chase', m: 'mot', f: 'rel', T: 25, n: 'Head start and catch up', tip: 'Lead distance ÷ difference of speeds.', g(r) {
+  const a = r.i(30, 70), b = a + r.i(3, 30), h = r.i(1, 5), T = a * h / (b - a), ask = r.i(0, 1); if (!isI(T) || T < 2 || T > 12 || b > 100 || b * T > 900) return null;
+  return { q: `A bus leaves a city at ${a} km/h. ${pl(h, 'hour')} later a car leaves the same place on the same road at ${b} km/h. ${ask ? 'How far from the city will the car catch the bus?' : 'How many hours after it starts will the car catch the bus?'}`, a: ask ? b * T : T, u: ask ? ' km' : ' hours',
+    s: [['Lead of the bus', a * h + ' km', `${a} × ${h} = ${a * h} km`], ['Gap closed per hour', b - a + ' km', `${b} − ${a} = ${b - a} km`], ['Time for the car', pl(T, 'hour'), `${a * h} ÷ ${b - a} = ${pl(T, 'hour')}`], ...(ask ? [['Distance', b * T + ' km', `${b} × ${T} = ${b * T} km`]] : [])],
+    h: ['First freeze the moment the car starts. How far ahead is the bus?', 'Same direction, so only the difference in speeds closes the gap.', 'Lead ÷ gap closed per hour.', 'Use the car\'s speed with the car\'s time.'],
+    x: ['Let the car take x hours', `${b}x = ${a}(x + ${h})`, 'Expand, solve x', ...(ask ? [`Distance = ${b}x`] : [])], w: ask ? [[a * T, 'That is the distance the bus covers after the car starts.'], [a * h, 'That is only the lead.']] : [[T + h, 'That is counted from when the bus started.'], [a * h / (a + b), 'Same direction: subtract the speeds.']], ck: near(b * T, a * (T + h)) }; } },
+
+{ id: 'boatdu', m: 'mot', f: 'half', T: 25, n: 'Boat: down and up', tip: 'Boat = half the sum. Stream = half the difference.', g(r) {
+  const b = r.i(5, 25), c = r.i(1, 8), t = r.i(2, 6), w = r.i(2, 8), ask = r.i(0, 1); if (c >= b - 1 || (t === w)) return null; const d = b + c, u = b - c;
+  return { q: `A boat covers ${d * t} km downstream in ${t} hours and ${u * w} km upstream in ${w} hours. What is the speed of the ${ask ? 'stream' : 'boat in still water'}?`, a: ask ? c : b, u: ' km/h',
+    s: [['Downstream speed', d + ' km/h', `${d * t} ÷ ${t} = ${d} km/h`], ['Upstream speed', u + ' km/h', `${u * w} ÷ ${w} = ${u} km/h`], [ask ? 'Half the difference' : 'Half the sum', (ask ? c : b) + ' km/h', `(${d} ${ask ? '−' : '+'} ${u}) ÷ 2 = ${ask ? c : b} km/h`]],
+    h: ['With the stream, distance ÷ time.', 'Against the stream, the same way.', ask ? 'The stream is added once and taken away once, so halve the difference.' : 'The stream cancels when you add, so halve the sum.'],
+    x: ['Let boat = x, stream = y', `x + y = ${d}`, `x − y = ${u}`, 'Solve both'], w: [[ask ? b : c, `That is the ${ask ? 'boat' : 'stream'}.`], [ask ? 2 * c : 2 * b, 'Remember to halve.'], [ask ? u : d, `That is the ${ask ? 'upstream' : 'downstream'} speed.`]], ck: near((b + c) * t, d * t) && near((b - c) * w, u * w) }; } },
+
+{ id: 'boatk', m: 'mot', f: 'half', T: 20, n: 'Boat: times in a ratio', tip: 'Time ratio flipped = speed ratio. Boat : stream = sum : difference.', g(r) {
+  const p = r.i(2, 9), q = r.i(1, p - 1), z = gcd(p + q, p - q), m = (p + q) / z, n = (p - q) / z, k = r.i(1, 9); if (gcd(p, q) > 1 || m * k > 45 || m * k < 5) return null;
+  return { q: `A boat takes ${q === 1 ? (p === 2 ? 'twice' : p + ' times') + ' as long' : `time in the ratio ${p} : ${q}`} to go a distance upstream ${q === 1 ? 'as' : 'and'} to come back downstream. If its speed in still water is ${m * k} km/h, what is the speed of the stream?`, a: n * k, u: ' km/h',
+    s: [['Downstream speed : upstream speed', `${p} : ${q}`, `Time ${p} : ${q} flips, so down : up speed = ${p} : ${q}`], ['Boat : stream', `${m} : ${n}`, `(${p} + ${q}) : (${p} − ${q}) = ${m} : ${n}`], ['Stream', n * k + ' km/h', `${m * k} ÷ ${m} × ${n} = ${n * k} km/h`]],
+    h: ['Same distance, so flip the time ratio.', 'Trap: that ratio is down : up. For boat : stream, take sum : difference.', 'Match the boat speed with its part, then scale.'],
+    x: ['Let stream = y', `d/(${m * k} − y) : d/(${m * k} + y) = ${p} : ${q}`, 'Cross-multiply', 'Solve y'], w: [[m * k * q / p, 'That ratio is for down and up speeds, not boat and stream.'], [m * k / p, 'Use sum : difference of the ratio.'], [m * k - n * k, 'That is the upstream speed.']], ck: near((m * k + n * k) * q, (m * k - n * k) * p) }; } },
+
+{ id: 'boattot', m: 'mot', f: 'half', T: 35, n: 'Boat: total time there and back', tip: 'Same distance: flip the speed ratio and split the total time.', g(r) {
+  const b = r.i(5, 24), c = r.i(1, 8); if (c > b - 2) return null; const d = b + c, u = b - c, g = gcd(d, u), p = d / g, q = u / g, k = r.i(1, 4), t = (p + q) * k, D = d * q * k; if (t > 20 || D > 300) return null;
+  return { q: `A boat's speed in still water is ${b} km/h and the stream flows at ${c} km/h. It goes to a place and returns in ${t} hours in all. How far is the place?`, a: D, u: ' km',
+    s: [['Downstream and upstream speeds', `${d} and ${u} km/h`, `${b} ± ${c} = ${d} and ${u} km/h`, 'With the stream add, against it subtract.'], ['Speed ratio, down : up', `${p} : ${q}`, `Speed ${p} : ${q}`, 'Reduce it so the flip is easy.'], ['Time ratio, down : up', `${q} : ${p}`, `Time ${q} : ${p}`, 'Same distance both ways, so flip the ratio.'], ['Downstream time', pl(q * k, 'hour'), `${t} ÷ ${p + q} × ${q} = ${pl(q * k, 'hour')}`, `Split ${t} hours into ${p + q} parts. Downstream gets ${q}.`], ['Distance', D + ' km', `${d} × ${q * k} = ${D} km`, 'One way only. Pair the downstream speed with the downstream time.']],
+    x: ['Let distance = x', `x/${d} + x/${u} = ${t}`, 'Take LCM', 'Solve x'], w: [[2 * D, 'That is the total both ways.'], [b * t / 2, 'The stream slows the return more than it helps, so it does not cancel.'], [b * t, 'That ignores the stream and counts both ways.']], ck: near(D / d + D / u, t) }; } },
+
+/* ---------- averages and extras ---------- */
+{ id: 'avgrep', m: 'ext', f: 'dev', T: 15, n: 'Average: one is replaced', tip: 'New person = old person ± count × change.', g(r) {
+  const n = r.i(5, 20), d = r.p([0.5, 1, 1.5, 2, 2.5, 3]), w = r.i(45, 85), up = r.i(0, 2) ? 1 : -1, A = w + up * n * d; if (!isI(A) || A < 35 || A > 115) return null;
+  return { q: `The average weight of ${n} men ${up > 0 ? 'increases' : 'decreases'} by ${d} kg when a man weighing ${w} kg is replaced by a new man. What is the weight of the new man?`, a: A, u: ' kg',
+    s: [['Total change', n * d + ' kg', `${n} × ${d} = ${n * d} kg`], ['Is the new man heavier or lighter?', up > 0 ? 'Heavier' : 'Lighter', `Average went ${up > 0 ? 'up' : 'down'}, so he is ${up > 0 ? 'heavier' : 'lighter'}`], ['New man', A + ' kg', `${w} ${up > 0 ? '+' : '−'} ${n * d} = ${A} kg`]],
+    h: [`Do not find the total weight. Each of the ${n} men shares a change of ${d} kg.`, 'The whole change comes from the one new man.', 'Trap: replaced means the count stays the same.'],
+    x: ['Let old average = x', `Old total = ${n}x`, `New total = ${n}(x ${up > 0 ? '+' : '−'} ${d})`, `New man = new total − old total + ${w}`], w: [[w - up * n * d, 'Wrong direction.'], [w + up * d, `The change is ${d} kg for each of the ${n} men.`], [w + up * (n + 1) * d, `The count stays ${n}. No one was added.`]], ck: near((A - w) / n, up * d) }; } },
+
+{ id: 'avgwrong', m: 'ext', f: 'dev', T: 20, n: 'Average: number misread', tip: 'Correct average = old average + (right − wrong) ÷ count.', g(r) {
+  const n = r.p([10, 20, 25, 40, 50, 16, 30]), m = r.i(25, 75), y = r.i(20, 95), x = r.i(20, 95), A = m + (x - y) / n; if (x === y || !isI(A * 10)) return null;
+  return { q: `The average of ${n} numbers was found to be ${m}. Later it was found that ${x} had been read as ${y}. What is the correct average?`, a: A, u: '',
+    s: [['Right − wrong', (x > y ? '+' : '−') + Math.abs(x - y), `${x} − ${y} = ${x > y ? '+' : '−'}${Math.abs(x - y)}`], [`Share it over ${n}`, (x > y ? '+' : '−') + N(Math.abs(x - y) / n), `÷ ${n} = ${x > y ? '+' : '−'}${N(Math.abs(x - y) / n)}`], ['Correct average', N(A), `${m} ${x > y ? '+' : '−'} ${N(Math.abs(x - y) / n)} = ${N(A)}`]],
+    h: ['Leave the big total alone. Look only at the surplus or deficit from the mistake.', `Spread it equally over the ${n} numbers.`, 'Adjust the old average.'],
+    x: [`Old total = ${n} × ${m} = ${N(n * m)}`, `Correct total = ${N(n * m)} − ${y} + ${x}`, `Divide by ${n}`], w: [[m - (x - y) / n, `Wrong direction. The true number is ${x > y ? 'bigger' : 'smaller'}.`], [m + (x - y) / 10, 'Check the division by the count.']], ck: near((n * m - y + x) / n, A) }; } },
+
+{ id: 'avgjoin', m: 'ext', f: 'dev', T: 15, n: 'Average: teacher joins', tip: 'Newcomer = new average + old count × rise.', g(r) {
+  const n = r.i(12, 45), a = r.i(11, 20), d = r.p([0.5, 1, 1, 2]), A = a + d + n * d; if (!isI(A) || A > 70 || A < 25) return null;
+  return { q: `The average age of ${n} students is ${a} years. When the teacher is included, the average rises by ${d === 0.5 ? '6 months' : d === 1 ? '1 year' : d + ' years'}. What is the teacher's age?`, a: A, u: ' years',
+    s: [['New average', '' + (a + d), `${a} + ${d} = ${a + d}`], [`Extra given to the ${n} students`, '' + n * d, `${n} × ${d} = ${n * d}`], ['Teacher', A + ' years', `${a + d} + ${n * d} = ${A} years`]],
+    h: ['The teacher must first match the new average.', `Then he must cover the deficit of all ${n} students, who each went up by ${d}.`, 'Add the two. No totals needed.'],
+    x: ['Let teacher = x', `(${n} × ${a} + x) ÷ ${n + 1} = ${a + d}`, `${n * a} + x = ${N((n + 1) * (a + d))}`, 'Solve x'], w: [[a + n * d, 'The teacher must reach the new average too.'], [n * d, 'That is only the extra.'], [a + d + (n + 1) * d, `The extra goes to ${n} students, not ${n + 1}.`]], ck: near((n * a + A) / (n + 1), a + d) }; } },
+
+{ id: 'avgmix', m: 'ext', f: 'allig', T: 25, n: 'Average of two groups', tip: 'Total surplus = total deficit. So the head counts are the gaps in reverse.', g(r) {
+  const p = r.i(40, 90), q = r.i(40, 90), lo = Math.min(p, q), hi = Math.max(p, q); if (hi - lo < 4 || hi - lo > 20) return null; const m = r.i(lo + 1, hi - 1), a = Math.abs(q - m), b = Math.abs(p - m), z = gcd(a, b), c = a / z, d = b / z, k = r.i(3, 15), askR = r.i(0, 2) === 0; if (c > 9 || d > 9 || c === d) return null; const T = (c + d) * k, sd = v => v > m ? 'surplus' : 'deficit';
+  const s = [['Gap of boys and gap of girls from the class average', `${b} and ${a}`, `Boys: ${sd(p)} of ${b} each. Girls: ${sd(q)} of ${a} each`, `Take ${m} as the base. No totals needed, only how far each group is from it.`], ['Boys : girls', `${c} : ${d}`, `Reverse the gaps: ${a} : ${b}${z > 1 ? ` = ${c} : ${d}` : ''}`, 'Surplus must balance deficit, so the smaller gap needs more people. Reverse the gaps.']], st = `the average marks of boys is ${p} and of girls is ${q}.`;
+  const x = [`Let boys = x, girls = ${T} − x`, `${p}x + ${q}(${T} − x) = ${m} × ${T}`, 'Expand and solve'];
+  if (askR) return { q: `In a class of ${T} students ${st} If the class average is ${m}, what is the ratio of boys to girls?`, a: `${c} : ${d}`, s: [ig('a ratio', T + ' students', [`${p} and ${q} marks`, `The average ${m}`, 'Nothing, all is needed'], 'The ratio is the same for any class size.'), ...s], x, w: [[`${d} : ${c}`, 'The gaps must be reversed.']], ck: near((p * c + q * d) / (c + d), m) };
+  return { q: `In a class of ${T} students ${st} If the class average is ${m}, how many boys are there?`, a: c * k, u: '', s: [...s, [`${c + d} parts = ${T}. One part?`, '' + k, `${T} ÷ ${c + d} = ${k}`, 'Now use the class size.'], [`Boys = ${c} part${c > 1 ? 's' : ''}`, '' + c * k, `${c} × ${k} = ${c * k}`, 'They want boys, not girls.']], x, w: [[d * k, 'That is the number of girls. Boys get the girls\' gap.']], ck: near((p * c * k + q * d * k) / T, m) }; } },
+
+{ id: 'menpct', m: 'ext', f: 'base', T: 20, n: 'Area: sides change by %', tip: 'Ignore the real sides. Run 100 through both changes.', g(r) {
+  const P = [10, 20, 25, 30, 40, 50, 15, 5], a = r.p(P) * r.p([1, 1, -1]), b = r.p(P) * r.p([1, -1]), f1 = 100 + a, net = f1 * (100 + b) / 100, c = net - 100, B = r.i(3, 9) * 5, L = B + r.i(1, 8) * 5; if (!isI(c) || c === 0) return null;
+  const w = v => v > 0 ? 'increased by ' + v + '%' : 'decreased by ' + -v + '%';
+  return { q: `A rectangle is ${L} cm long and ${B} cm broad. Its length is ${w(a)} and its breadth is ${w(b)}. What is the percentage change in its area?`, a: ud(c),
+    s: [ig('a %', `${L} cm and ${B} cm`, [Math.abs(a) + '% on length', Math.abs(b) + '% on breadth', 'Nothing, all is needed'], 'Area changes by the same % for any rectangle.'), ['Take the area as 100. After the length change?', '' + f1, `${talk(a)}, so 100 → ${f1}`, 'Changing one side changes the area by the same %.'], [`${f1} after the breadth change`, '' + net, `${of(Math.abs(b), f1)}, so ${f1} → ${net}`, `Trap: do not add the two %. The second works on ${f1}. ${hintOf(Math.abs(b), f1)}`], ['Change from 100', ud(c), `100 → ${net} is ${ud(c)}`, 'Started from 100, so the gap is the answer.']],
+    x: ['Let sides = l and b', `New area = ${(100 + a) / 100}l × ${(100 + b) / 100}b`, '(New − old) ÷ old × 100'], w: [[ud(a + b), 'The % were simply added. The product term is missing.'], [ud(-c), 'Wrong direction.'], [ud(a + b - a * b / 100), 'The sign of the product term is wrong.']], ck: near((1 + a / 100) * (1 + b / 100) * 100 - 100, c) }; } },
+
+{ id: 'menrect', m: 'ext', f: 'part', T: 20, n: 'Rectangle: ratio and perimeter', tip: 'Half the perimeter = sum of the two parts.', g(r) {
+  const a = r.i(3, 13), b = r.i(2, a - 1), k = r.i(2, 9), P = 2 * (a + b) * k, A = a * b * k * k; if (gcd(a, b) > 1) return null;
+  return { q: `The length and breadth of a rectangle are in the ratio ${a} : ${b} and its perimeter is ${P} cm. What is its area?`, a: A, u: ' sq cm',
+    s: [['Length + breadth', P / 2 + ' cm', `${P} ÷ 2 = ${P / 2} cm`], ['One part', k + ' cm', `${P / 2} ÷ ${a + b} = ${k} cm`], ['Area', N(A) + ' sq cm', `${a * k} × ${b * k} = ${N(A)} sq cm`]],
+    h: ['Perimeter counts each side twice, so halve it first.', `${a} + ${b} = ${a + b} parts.`, 'Scale both sides, then multiply.'],
+    x: [`Let sides = ${a}x and ${b}x`, `2(${a}x + ${b}x) = ${P}`, 'Solve x', `Area = ${a}x × ${b}x`], w: [[4 * A, 'Halve the perimeter first.'], [a * b * k, 'Both sides carry the part, so it is squared.']], ck: near(2 * (a * k + b * k), P) }; } },
+
+{ id: 'prob', m: 'ext', f: 'cnt', T: 30, n: 'Probability: two balls', tip: 'nC2 = n(n − 1)/2 for favourable and for total.', g(r) {
+  const a = r.i(2, 7), b = r.i(2, 7), c = r.i(0, 5), n = a + b + c, C = k => k * (k - 1) / 2, two = r.i(0, 1), f = two ? C(a) : a * b, T = C(n); if (n < 6 || a === b) return null;
+  return { q: `A bag has ${a} red, ${b} blue${c ? ` and ${c} green` : ''} balls. Two balls are drawn at random. What is the probability that ${two ? 'both are red' : 'one is red and the other is blue'}?`, a: frac(f, T),
+    s: [[`Total ways: 2 out of ${n}`, '' + T, `${n} × ${n - 1} ÷ 2 = ${T}`], ['Favourable ways', '' + f, two ? `${a} × ${a - 1} ÷ 2 = ${f}` : `${a} × ${b} = ${f}`], ['Probability', frac(f, T), `${f}/${T} = ${frac(f, T)}`]],
+
+    h: ['Two balls out of the bag: n × (n − 1) ÷ 2.', two ? 'Pick both from the red ones only.' : 'One from each colour, so just multiply the counts.', 'Reduce it.'],    x: two ? [`First red = ${a}/${n}`, `Second red = ${a - 1}/${n - 1}`, 'Multiply and reduce'] : [`Red then blue = ${a}/${n} × ${b}/${n - 1}`, 'Blue then red = the same', 'Add both and reduce'], w: two ? [[frac(a * a, n * n), 'The first ball is not put back.'], [frac(a, n), 'That is for one ball only.']] : [[frac(a * b, n * (n - 1)), 'Either colour can come first, so there are two orders.'], [frac(a * b, n * n), 'The first ball is not put back.']], ck: near(f / T, two ? a / n * (a - 1) / (n - 1) : 2 * a * b / (n * (n - 1))) }; } },
+
+{ id: 'perm', m: 'ext', f: 'cnt', T: 25, n: 'Arrange with vowels together', tip: 'Tie the vowels into one block, then arrange inside the block.', g(r) {
+  const W = r.p(['TABLE', 'ORANGE', 'POWDER', 'MOBILE', 'CUSTOM', 'PENCIL', 'BANKER', 'HOUSE', 'SOLID', 'IMAGE', 'NUMBER', 'GARDEN', 'LOAN', 'TRIANGLE', 'DAUGHTER', 'MARKET', 'BUCKET', 'PRICE', 'SHARE', 'CREDIT']), v = [...W].filter(c => 'AEIOU'.includes(c)).length, n = W.length, F = k => k < 2 ? 1 : k * F(k - 1), t = F(n - v + 1) * F(v), no = r.i(0, 2) === 0, A = no ? F(n) - t : t;
+  return { q: `In how many ways can the letters of the word ${W} be arranged so that the vowels ${no ? 'never all come together' : 'always come together'}?`, a: A, u: '',
+    s: [['Vowels tied as one block. Items to arrange', '' + (n - v + 1), `${n - v} consonants + 1 block = ${n - v + 1}`], ['Ways for blocks × ways inside', N(t), `${n - v + 1}! × ${v}! = ${N(t)}`], ...(no ? [['Total arrangements', N(F(n)), `${n}! = ${N(F(n))}`], ['Never together', N(A), `${N(F(n))} − ${N(t)} = ${N(A)}`]] : [])],
+    h: ['Tie the vowels together and treat them as one letter.', 'Trap: the vowels can also swap places inside the block.', 'Now all the arrangements, with no condition.', 'Never together = all − together.'],
+    x: ['List vowels and consonants', 'Fix where the block can start', 'Arrange consonants, then vowels', ...(no ? ['Subtract from the total'] : ['Multiply'])], w: [[F(n), 'That is every arrangement, with no condition.'], [no ? t : F(n) - t, no ? 'That is with the vowels together.' : 'That is with the vowels not together.'], [no ? F(n) - F(n - v + 1) : F(n - v + 1), 'The vowels can also change places inside the block.'], [F(n - v) * F(v), 'The block itself is one more item to arrange.']], ck: A > 0 && t === F(n - v) * F(v) * (n - v + 1) }; } }
+];
+const QM = Object.fromEntries(Q.map(q => [q.id, q]));
+
+/* ---------- traps: 10-second reading checks ---------- */
+const TRAPS = [
+  r => { const [a, b] = r.p([[3, 2], [7, 3], [2, 3], [13, 7], [11, 9]]), V = r.i(4, 20) * 10; return ['Useless number', `A ${V}-litre mixture has milk and water in the ratio ${a} : ${b}. What per cent of it is water? Which figure do you not need?`, `${V} litres`, [`${a} parts of milk`, `${b} parts of water`, 'All are needed'], `Water % = ${b}/${a + b}. The volume never enters.`]; },
+  r => { const p = r.p([10, 20, 25]), S = r.i(4, 40) * 100; return ['Useless number', `Two articles are sold at ${inr(S)} each, one at ${p}% gain and the other at ${p}% loss. What is the overall loss per cent? Which figure do you not need?`, inr(S), [`${p}% gain`, `${p}% loss`, 'All are needed'], `Loss % = ${p}²/100 = ${p * p / 100}%, whatever the price.`]; },
+  r => { const a = r.p([40, 30, 60]), b = r.p([50, 70, 90]), D = r.i(3, 12) * 30; return ['Useless number', `A car covers ${D} km at ${a} km/h and returns at ${b} km/h. What is its average speed? Which figure do you not need?`, `${D} km`, [`${a} km/h`, `${b} km/h`, 'All are needed'], 'Same distance both ways, so it cancels. Flip the speed ratio to get the time ratio.']; },
+  r => { const a = r.i(2, 5), b = a + r.i(1, 4), n = r.i(6, 18), W = r.i(10, 60) * 100; return ['Useless number', `A is ${a} : ${b} as efficient as B. They finish a job together in ${n} days for ${inr(W)}. What is A's share? Which figure do you not need?`, `${n} days`, [`The ratio ${a} : ${b}`, inr(W), 'All are needed'], 'They work the same days, so pay splits by efficiency alone.']; },
+  r => { const c = r.i(10, 60) * 10, m = r.p([30, 40, 50]), d = r.p([10, 20]); return ['Useless number', `An article costing ${inr(c)} is marked ${m}% above cost and sold at ${d}% discount. What is the profit per cent? Which figure do you not need?`, inr(c), [`${m}% mark-up`, `${d}% discount`, 'All are needed'], 'Profit % needs only the two percentages. Start at 100.']; },
+  r => { const n = r.i(20, 50), a = r.i(12, 16); return ['Count carefully', `The average age of ${n} students is ${a}. The teacher joins and the average rises by 1. The new average is over how many people?`, '' + (n + 1), ['' + n, '' + (n - 1), '' + (n + 2)], 'Joining adds one. Replacing keeps the count the same.']; },
+  r => { const n = r.i(8, 20), w = r.i(50, 70); return ['Count carefully', `The average weight of ${n} men rises by 2 kg when a ${w} kg man is replaced. The total rises by how much?`, 2 * n + ' kg', ['2 kg', 2 * (n + 1) + ' kg', 2 * (n - 1) + ' kg'], `Replaced, not added. The count stays ${n}.`]; },
+  r => { const m = r.p([2, 3, 4, 5, 7]); return ['Count carefully', `B joins a business ${m} months after A. Profit is shared at the end of the year. B's money worked for how many months?`, `${12 - m} months`, [`${m} months`, '12 months', `${12 + m} months`], `12 − ${m} = ${12 - m}. The question gives the gap, not the working time.`]; },
+  r => { const k = r.p([36, 54, 72, 90, 108, 126, 144]); return ['Units', `A train runs at ${k} km/h. You need its time to cross a pole in seconds. What speed should you use?`, `${k * 5 / 18} m/s`, [`${k} m/s`, `${+(k * 18 / 5).toFixed(1)} m/s`, `${+(k / 60).toFixed(2)} m/s`], `${k} × 5/18. Learn 18 km/h = 5 m/s and scale up.`]; },
+  r => { const m = r.p([12, 15, 20, 24, 36, 40, 45, 50]); return ['Units', `Speeds are in km/h and the delay is ${m} minutes. What goes into the equation?`, frac(m, 60) + ' hour', [`${m} hours`, `0.${m} hour`, frac(100, m) + ' hour'], `${m} minutes = ${m}/60 = ${frac(m, 60)} hour, not 0.${m}.`]; },
+  r => { const t = r.i(12, 30) * 10, p = r.i(15, 40) * 10; return ['What is covered?', `A ${t} m train crosses a ${p} m bridge completely. How far does its engine travel?`, `${t + p} m`, [`${p} m`, `${p - t > 0 ? p - t : t} m`, `${p + 2 * t} m`], 'Bridge plus its own length.']; },
+  r => { const t = r.i(12, 30) * 10; return ['What is covered?', `A ${t} m train passes a man sitting on the platform. What distance is used?`, `${t} m`, ['Platform length', `${t} m + platform`, `${2 * t} m`], 'A man, pole or tree has no length. Only the train counts.']; },
+  r => { const d = r.p([10, 15, 20, 25]), m = d + r.p([20, 25, 30]); return ['Per cent of what?', `Goods are marked ${m}% above cost and sold at a ${d}% discount. The ${d}% is taken on which price?`, 'Marked price', ['Cost price', 'Selling price', 'Profit'], 'Discount is on marked price. Profit is on cost price.']; },
+  r => { const a = r.p([20, 30, 40]), b = r.p([25, 50, 10]); return ['Per cent of what?', `A man spends ${a}% of his income on rent and ${b}% of the remainder on food. Food is what per cent of his income?`, (100 - a) * b / 100 + '%', [b + '%', a + b + '%', +(a * b / 100).toFixed(1) + '%'], `${b}% of the ${100 - a}% that is left.`]; },
+  r => { const a = r.p([20, 25, 30, 40, 60]); return ['Per cent of what?', `Reduced by ${a}% and reduced to ${a}%. If the old value is 200, what are the two new values?`, `${200 - 2 * a} and ${2 * a}`, [`${2 * a} and ${200 - 2 * a}`, `${200 - a} and ${a}`, `Both ${200 - 2 * a}`], '"By" is the cut. "To" is what remains.']; },
+  r => { const w = r.p([20, 25, 30, 40]); return ['What stays the same?', `A mixture has ${w}% water. Pure milk is added to bring water down to ${w / 2}%. Which quantity do you hold fixed?`, 'Water', ['Milk', 'Total volume', 'Milk to water ratio'], `Water does not change. Its % halves, so the total must double.`]; },
+  r => { const n = r.i(7, 12); return ['What stays the same?', `The ages of a father and son are in the ratio 4 : 1. After ${n} years they will be 5 : 2. Which quantity never changes?`, 'Difference of ages', ['Sum of ages', 'Ratio of ages', 'Product of ages'], 'Both grow by the same years, so the gap is fixed. Match the gap in both ratios.']; },
+  r => { const D = r.i(16, 30), d = r.i(4, 10), m = r.i(2, 9); return ['What is asked?', `A job planned for ${D} days takes ${m} more days than planned because men leave after ${d} days. "In how many more days after they leave was it finished?"`, `${D - d + m} days`, [`${D + m} days`, `${m} days`, `${D - d} days`], `Total ${D + m} days, minus the first ${d}. Underline "more" and "total" in work questions.`]; },
+  r => { const g = r.p([800, 900, 750]); return ['Per cent of what?', `A shopkeeper gives ${g} g for 1 kg at cost price. Gain % is taken on which quantity?`, `${g} g`, ['1000 g', `${1000 - g} g`, `${1000 + g} g`], `He spends only on ${g} g, so that is his cost.`]; },
+  r => { const l = r.i(2, 6) * 5, e = r.i(1, 5) * 5; return ['Add or subtract?', `At one speed a man is ${l} minutes late. At a faster speed he is ${e} minutes early. The two travel times differ by how much?`, `${l + e} minutes`, [`${Math.abs(l - e) || l * 2 + e} minutes`, `${l} minutes`, `${e} minutes`], 'Late and early sit on opposite sides of the right time, so add.']; }
+];
+
+/* ---------- option building ---------- */
+function jiggle(str) { // plausible near-misses for any answer string
+  const m = str.match(/^(\D*?)([\d,]+(?:\.\d+)?)(\s*[:/]\s*|)(\d+)?(.*)$/); if (!m) return [];
+  const [, pre, a0, sep, b0, post] = m, a = +a0.replace(/,/g, '');
+  if (sep && b0) { const b = +b0, S = /:/.test(sep) ? ratio : frac, o = [[b, a], [a + 1, b], [a, b + 1], [a + 1, b + 1], [a, b + 2], [a + 2, b], [2 * a + 1, b]]; if (a > 1) o.push([a - 1, b]); if (b > 1) o.push([a, b - 1]);
+    return o.filter(([x, y]) => x > 0 && y > 0 && (sep.includes(':') || x < y || a >= b)).map(([x, y]) => pre + S(x, y) + post); }
+  if (b0) return [];
+  const st = !isI(a) ? 0.5 : a % 1000 === 0 && a >= 4000 ? 1000 : a % 500 === 0 && a >= 2000 ? 500 : a % 100 === 0 && a >= 500 ? 100 : a % 50 === 0 && a >= 250 ? 50 : a % 10 === 0 && a >= 40 ? 10 : a % 5 === 0 && a >= 25 ? 5 : a >= 60 ? 4 : a >= 20 ? 2 : 1;
+  return [1, -1, 2, -2, 3, -3, 4].map(k => a + k * st).filter(v => v > 0).map(v => pre + N(v) + post);
+}
+function options(ans, wrong, n) { // wrong: [[string, why]]
+  const o = [[ans, null]], has = s => o.some(x => x[0] === s);
+  for (const [s, y] of wrong) if (o.length < n && !has(s)) o.push([s, y]);
+  for (const s of shuffle(jiggle(ans))) if (o.length < n && !has(s)) o.push([s, null]);
+  return shuffle(o);
+}
+const WORDS = { Milk: ['Water', 'Total volume', 'Nothing'], Heavier: ['Lighter', 'Same weight'], Lighter: ['Heavier', 'Same weight'] };
+function stepOptions(ans, others) {
+  if (others) return shuffle([ans, ...others]);
+  if (WORDS[ans]) return shuffle([ans, ...WORDS[ans]]);
+  let m = ans.match(/^(\+?\d+)( and |, \+)(\d+)(.*)$/);
+  if (m) { const [, a, s, b, z] = m, x = +a, y = +b, P = a[0] === '+' ? '+' : '', set = new Set([ans]); for (const [i, j] of shuffle([[y, x], [x + 1, y], [x, y + 1], [x + 1, y + 1], [x + 2, y]])) if (set.size < 4) set.add(P + i + s + j + z); return shuffle([...set]); }
+  if (/^[+−]\d/.test(ans)) { const v = ans.slice(1), o = new Set([ans, (ans[0] === '+' ? '−' : '+') + v]); for (const j of jiggle(v)) if (o.size < 4) o.add(ans[0] + j); return shuffle([...o]); }
+  if (ans === '0') return shuffle(['0', '1', '2', '3']);
+  return options(ans, [], 4).map(x => x[0]);
+}
+function make(id) {
+  const t = QM[id], r = rng(); let g = null, i = 0; while (!g && i++ < 20000) g = t.g(r); if (!g) throw Error('no question for ' + id);
+  const ans = fmt(g.a, g.u), whole = typeof g.a === 'number' && isI(g.a);
+  const wrong = g.w.filter(([v]) => typeof v === 'string' || (isFinite(v) && v >= 0 && !(whole && !isI(v)) && isI(v * 100))).map(([v, y]) => [fmt(v, g.u), y]).filter(([s]) => s !== ans);
+  if (g.h) { const k = g.s.length - g.h.length; g.s.forEach((s, i) => { if (!s[3]) s[3] = g.h[k > 0 ? i - k : i]; }); }
+  return { id, q: g.q, ans, o: options(ans, wrong, 5), s: g.s, x: g.x, ck: g.ck };
+}
+function makeTrap(i) { const r = rng(); let t = null; while (!t || new Set([t[2], ...t[3]]).size < 4) t = TRAPS[i](r); const [k, q, ans, w, why] = t; return { k, q, ans, o: shuffle([ans, ...new Set(w)]), why }; }
+
+</script>
+<script>
+{
+const VERSION = 'version 4', KEY = 'one-liner-sprint-1';
+const $ = s => document.querySelector(s), view = $('#view'), sheet = $('#sheet');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const I = { back: 'M15 5l-7 7 7 7', x: 'M6 6l12 12M18 6L6 18', set: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 4.5v5M8 14.5v5', chart: 'M5 20V11M12 20V4M19 20v-6' };
+const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+const blank = () => ({ st: {}, days: {}, book: [], spot: {}, trap: [0, 0], exams: [] });
+let S = blank(); try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const secs = ms => Math.round(ms / 1000), limit = id => Math.max(40, QM[id].T * 1.5);
+const many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+/* ---------- progress ---------- */
+function status(id) { const t = S.st[id]; if (!t || !t.l.length) return 'new'; const n = t.l.length, c = t.l.filter(x => x[0]).length, av = t.l.reduce((a, x) => a + x[1], 0) / n; return c / n < 0.75 ? 'weak' : av > QM[id].T * 1.15 ? 'slow' : n < 4 ? 'learn' : 'ok'; }
+const SN = { new: 'Not tried', weak: 'Wrong often', slow: 'Right but slow', learn: 'Going well', ok: 'Exam ready' };
+const due = () => Object.keys(S.st).filter(id => QM[id] && S.st[id].due != null && S.st[id].due <= today());
+function record(m, pick, ms) {
+  const t = S.st[m.id] ??= { n: 0, c: 0, l: [] }, ok = pick === m.ans, s = secs(ms), slow = s > limit(m.id), d = today();
+  t.n++; if (ok) t.c++; t.l.push([ok ? 1 : 0, s]); t.l = t.l.slice(-8); S.days[d] = (S.days[d] || 0) + 1;
+  if (!ok || slow) { t.box = 0; t.due = d; S.book.unshift({ m: { id: m.id, q: m.q, ans: m.ans, o: m.o, s: m.s, x: m.x }, pick, s, d }); S.book = S.book.slice(0, 80); }
+  else if (t.due != null && t.due <= d) { const gap = [1, 3, 7][t.box || 0]; if (gap) { t.box = (t.box || 0) + 1; t.due = d + gap; } else { delete t.due; delete t.box; } }
+  save(); return { ok, slow };
+}
+function smart(n) { const D = shuffle(due()), W = { weak: 5, slow: 4, new: 3, learn: 2, ok: 1 }, rest = Q.map(q => q.id).filter(id => !D.includes(id)).map(id => [Math.random() ** (1 / W[status(id)]), id]).sort((a, b) => b[0] - a[0]).map(x => x[1]); return shuffle(D.slice(0, 6).concat(rest).slice(0, n)); }
+
+/* ---------- navigation ---------- */
+let stack = [['home']], act = {}, tick = null, keys = null;
+const go = (...v) => { stack.push(v); draw(); }, back = () => { if (stack.length > 1) stack.pop(); draw(); }, swap = (...v) => { stack[stack.length - 1] = v; draw(); };
+function draw() { clearInterval(tick); tick = null; keys = null; sheet.hidden = true; const [v, ...a] = stack[stack.length - 1]; V[v](...a); view.scrollTop = 0; }
+const page = (title, body, right = '') => { view.innerHTML = `<div class="bar"><div><button data-a="back" aria-label="Back">${ic('back')}</button><h1>${title}</h1>${right}</div></div><div class="wrap">${body}</div>`; };
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) act[b.dataset.a]?.(b.dataset.v, b); else if (e.target === sheet) sheet.hidden = true; });
+document.addEventListener('keydown', e => { if (e.target.tagName === 'TEXTAREA' || e.metaKey || e.ctrlKey) return; if (e.key === 'Escape') return sheet.hidden ? back() : void (sheet.hidden = true); if (sheet.hidden && keys && (/^[1-9]$/.test(e.key) || (e.key === 'Enter' && e.target.tagName !== 'BUTTON'))) keys(e.key); });
+/* the clock stops while the app is in the background */
+let hidAt = 0, clock = null; document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = Date.now(); else if (hidAt && clock) clock.t0 += Date.now() - hidAt; });
+const pressOp = k => { const b = view.querySelectorAll('.ops button')[k - 1]; if (b && !b.disabled) b.click(); };
+
+const ops = (list, a = 'pick', cls = '') => `<div class="ops ${cls}">${list.map((o, i) => `<button data-a="${a}" data-v="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
+const mark = (list, ans, i) => view.querySelectorAll('.ops button').forEach((b, k) => { b.disabled = true; if (list[k] === ans) b.classList.add('ok'); else if (k === i) b.classList.add('bad'); });
+const ways = m => `<div class="ways"><div class="way"><h3>Ratio way, no x</h3><ol>${m.s.map(s => `<li><span>${esc(s[2])}</span></li>`).join('')}</ol></div><div class="way x"><h3>Textbook way, with x</h3><ol>${m.x.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol></div></div>`;
+const tipBox = id => `<div class="tip"><b>${MODELS[QM[id].f][0]}</b>${QM[id].tip}</div>`;
+const why = (m, pick) => (m.o.find(o => o[0] === pick) || [])[1];
+
+const V = {
+home() {
+  const d = due().length, n = S.days[today()] || 0;
+  view.innerHTML = `<div class="hero"><div><header><h1>One-Liner Sprint</h1><button class="ic" data-a="go" data-v="report" aria-label="Report">${ic('chart')}</button><button class="ic" data-a="go" data-v="settings" aria-label="Settings">${ic('set')}</button></header>
+  <div class="parts" role="img" aria-label="Speed 4 to 5 means time 5 to 4"><div>Speed<i>${'1234'.replace(/./g, '<b></b>')}</i></div><div class="t">Time<i>${'12345'.replace(/./g, '<b></b>')}</i></div></div>
+  <p>Go at 4/5 of the usual speed and you take 5/4 of the usual time. No x needed.</p>
+  <button class="btn go" data-a="smart">${n ? 'Another 10 questions' : 'Start today\'s 10'}</button></div></div>
+  <div class="wrap"><div class="modes">
+  <button data-a="go" data-v="spot"><b>Spot the method</b><span>10 seconds each. Pick the approach, do not solve.</span></button>
+  <button data-a="exam"><b>Exam set</b><span>10 questions, 7 minutes, −0.25 for a wrong one. Skip freely.</span></button>
+  <button data-a="go" data-v="traps"><b>Traps</b><span>Useless numbers, units, "per cent of what?"</span></button>
+  <button data-a="rev" class="${d ? 'hot' : ''}"><b>Revision</b><span>${d ? many(d, 'type') + ' due today' : 'Nothing due. Wrong and slow types come back here.'}</span></button></div>
+  <h2>Learn and drill by topic</h2><div class="list">${MODS.map(([k, t, s]) => { const L = Q.filter(q => q.m === k), r = L.filter(q => status(q.id) === 'ok').length; return `<button data-a="mod" data-v="${k}"><div><b>${t}</b><small>${s}</small></div><em class="pill ${r === L.length ? 'ok' : ''}">${r} of ${L.length} ready</em></button>`; }).join('')}</div>
+  <h2>How to use it</h2><p>New topic: open it and do the guided steps twice, then the timed five. Every day: one round of Spot the method, then today's 10. Weekend: two exam sets, then clear Revision.</p></div>`;
+},
+mod(k) {
+  const [, t] = MODS.find(m => m[0] === k);
+  page(t, `<div class="row"><button class="btn go" data-a="drillmod" data-v="${k}">Mixed 10 from this topic</button></div>
+  <h2>Question types</h2><div class="list">${Q.filter(q => q.m === k).map(q => { const s = status(q.id); return `<button data-a="learn" data-v="${q.id}"><div><b>${q.n}</b><small>${MODELS[q.f][0]}</small></div><em class="pill ${s}">${SN[s]}</em></button>`; }).join('')}</div>`);
+},
+learn(id) {
+  const m = make(id), t = QM[id]; let i = 0, slips = 0;
+  const render = () => {
+    const done = i >= m.s.length, s = m.s[i], list = done ? [] : stepOptions(s[1], s[4]);
+    page(t.n, `${tipBox(id)}<p class="q">${esc(m.q)}</p>${i && !done ? `<ol>${m.s.slice(0, i).map(s => `<li><span>${esc(s[2])}</span></li>`).join('')}</ol>` : ''}
+    ${done ? `<div class="ver"><b>Answer: ${esc(m.ans)}</b>${slips ? many(slips, 'slip') + ' on the way. Do one more before timing yourself.' : 'Clean run. Try it against the clock.'}</div>${ways(m)}<div class="foot"><div class="row"><button class="btn" data-a="again">Another one</button><button class="btn go" data-a="time">Time me on 5</button></div></div>` : `${s[3] ? `<p class="hint">${esc(s[3])}</p>` : ''}<p class="ask">${esc(s[0])}</p>${ops(list, 'step', list.some(o => o.length > 13) ? '' : 'two')}`}
+    ${!done && !i ? `<div class="row"><button class="btn" data-a="time">Skip to timed 5</button></div>` : ''}`, done ? '' : `<span>Step ${i + 1} of ${m.s.length}</span>`);
+    act.step = (v, b) => { if (list[v] === s[1]) { i++; const y = view.scrollTop; render(); view.scrollTop = y; const el = view.querySelector('.hint,.ver'); el?.scrollIntoView({ block: 'nearest' }); view.querySelector('.ops')?.scrollIntoView({ block: 'nearest' }); } else { slips++; b.disabled = true; b.classList.add('bad', 'shake'); } };
+    keys = k => k === 'Enter' ? done && act.again() : pressOp(k);
+  };
+  act.again = draw; act.time = () => swap('run', { title: t.n, ids: Array(5).fill(id), one: id }); render();
+},
+run(R) {
+  if (!R.items) { R.items = []; R.i = 0; }
+  const id = R.ids[R.i]; if (!id) return V.result(R);
+  const m = make(id), T = QM[id].T, list = m.o.map(o => o[0]);
+  page(R.title, `<p class="q">${esc(m.q)}</p>${ops(list)}<div id="fb"></div>`, `<span>${R.i + 1}/${R.ids.length}</span>`);
+  view.querySelector('.bar').insertAdjacentHTML('beforeend', '');
+  view.querySelector('.bar').insertAdjacentHTML('afterend', '<div class="tm"><i></i></div>');
+  const c = clock = { t0: Date.now() }, tm = view.querySelector('.tm'); tick = setInterval(() => { const p = (Date.now() - c.t0) / T / 10; tm.firstChild.style.width = Math.min(p, 100) + '%'; tm.classList.toggle('over', p > 100); }, 200);
+  let done = false;
+  act.pick = v => { if (done) return; done = true; clearInterval(tick); clock = null; const ms = Date.now() - c.t0, pick = list[v], r = record(m, pick, ms), w = why(m, pick); mark(list, m.ans, +v); R.items.push({ m, pick, ms, ...r });
+    $('#fb').innerHTML = `<div class="ver ${r.ok ? '' : 'no'}"><b>${r.ok ? (r.slow ? 'Right, but slow' : 'Right') : 'Answer: ' + esc(m.ans)}</b>${!r.ok && w ? esc(w) + ' ' : ''}You took ${secs(ms)} s, target ${T} s.${!r.ok || r.slow ? ' Added to Revision.' : ''}</div>${tipBox(id)}${ways(m)}<div class="foot"><div class="row"><button class="btn go" data-a="next">${R.i + 1 < R.ids.length ? 'Next question' : 'See result'}</button></div></div>`;
+    view.querySelector('.ver').scrollIntoView({ block: 'center' }); };
+  act.next = () => { R.i++; draw(); };
+  keys = k => k === 'Enter' ? done && act.next() : pressOp(k);
+},
+result(R) {
+  const n = R.items.length, c = R.items.filter(x => x.ok).length, t = R.items.reduce((a, x) => a + x.ms, 0), slow = R.items.filter(x => x.ok && x.slow).length, over = R.items.filter(x => x.ok && x.ms / 1000 > QM[x.m.id].T).length;
+  page('Result', `<p class="big" style="margin-top:20px">${c} of ${n}</p><p>${c === n ? (over ? 'All right. ' + many(over, 'question') + ' went past the target time.' : 'All right and all inside the target time.') : 'Open the wrong ones below, then redo that type with guided steps.'}</p>
+  <div class="nums"><div><b>${Math.round(100 * c / n)}%</b><span>accuracy</span></div><div><b>${secs(t / n)} s</b><span>average</span></div><div><b>${n - c + slow}</b><span>sent to Revision</span></div></div>
+  <h2>Questions</h2>${rows(R.items)}<div class="foot"><div class="row"><button class="btn" data-a="home">Home</button><button class="btn go" data-a="redo">${R.one ? '5 more' : 'Next set'}</button></div></div>`);
+  bindRows(R.items); act.redo = () => swap('run', { title: R.title, ids: R.more ? R.more() : R.ids, one: R.one, more: R.more }); keys = k => k === 'Enter' && act.redo();
+},
+spot(n = 0, c = 0, last) {
+  if (n >= 10) { page('Spot the method', `<p class="big" style="margin-top:20px">${c} of 10</p><p>${c >= 9 ? 'Your method choice is quick. Spend the time on drills now.' : 'Below are the cues. Read the ones you missed, then play again.'}</p><h2>Cues to look for</h2><div class="list">${Object.entries(MODELS).map(([k, [t, s]]) => { const p = S.spot[k]; return `<button data-a="model" data-v="${k}"><div><b>${t}</b><small>${s}</small></div>${p ? `<em class="pill ${p[1] / p[0] < .75 ? 'weak' : 'ok'}">${p[1]}/${p[0]}</em>` : ''}</button>`; }).join('')}</div><div class="foot"><div class="row"><button class="btn" data-a="home">Home</button><button class="btn go" data-a="again">Play again</button></div></div>`); act.again = () => swap('spot'); act.model = k => { const L = Q.filter(q => q.f === k); go('run', { title: 'One method, many questions', ids: Array.from({ length: 5 }, (_, i) => L[i % L.length].id) }); }; return; }
+  let id; do id = Q[Math.floor(Math.random() * Q.length)].id; while (id === last);
+  const f = QM[id].f, m = make(id), near2 = { frac: 'base part keep', base: 'frac part keep', part: 'frac base same allig rel dev', same: 'part allig', keep: 'frac base part', allig: 'part same dev', lcm: 'inv md half', md: 'lcm inv', inv: 'lcm md half part', rel: 'part half', half: 'lcm inv rel', mt: 'part', dev: 'part allig', cnt: '' }[f].split(' ');
+  const list = shuffle([f, ...shuffle(Object.keys(MODELS).filter(k => k !== f && !near2.includes(k))).slice(0, 3)]);
+  page('Spot the method', `<p class="q">${esc(m.q)}</p>${ops(list.map(k => MODELS[k][0]))}<div id="fb"></div>`, `<span>${n + 1}/10</span>`);
+  view.querySelector('.bar').insertAdjacentHTML('afterend', '<div class="tm"><i></i></div>');
+  const k0 = clock = { t0: Date.now() }, tm = view.querySelector('.tm'); let done = false; tick = setInterval(() => { const p = (Date.now() - k0.t0) / 100; tm.firstChild.style.width = Math.min(p, 100) + '%'; tm.classList.toggle('over', p > 100); }, 100);
+  act.pick = v => { if (done) return; done = true; clearInterval(tick); clock = null; const s = (Date.now() - k0.t0) / 1000, ok = list[v] === f, p = S.spot[f] ??= [0, 0]; p[0]++; if (ok) p[1]++; save(); mark(list, f, +v); if (ok) c++;
+    $('#fb').innerHTML = `<div class="ver ${ok ? '' : 'no'}"><b>${ok ? (s > 10 ? 'Right, but over 10 seconds' : 'Right') : 'Use: ' + MODELS[f][0]}</b>${MODELS[f][1]}</div><details><summary>Show the full working</summary>${tipBox(id)}${ways(m)}</details><div class="foot"><div class="row"><button class="btn go" data-a="next">Next</button></div></div>`; view.querySelector('.ver').scrollIntoView({ block: 'nearest' }); };
+  act.next = () => swap('spot', n + 1, c, id); keys = k => k === 'Enter' ? done && act.next() : pressOp(k);
+},
+traps(n = 0, c = 0, order = shuffle(TRAPS.map((_, i) => i)).slice(0, 10)) {
+  if (n >= 10) { page('Traps', `<p class="big" style="margin-top:20px">${c} of 10</p><p>All time: ${S.trap[1]} of ${S.trap[0]} caught.</p><div class="row"><button class="btn" data-a="home">Home</button><button class="btn go" data-a="again">Play again</button></div>`); act.again = () => swap('traps'); return; }
+  const t = makeTrap(order[n]); page(t.k, `<p class="q">${esc(t.q)}</p>${ops(t.o)}<div id="fb"></div>`, `<span>${n + 1}/10</span>`);
+  view.querySelector('.bar').insertAdjacentHTML('afterend', '<div class="tm"><i></i></div>');
+  const k0 = clock = { t0: Date.now() }, tm = view.querySelector('.tm'); let done = false; tick = setInterval(() => { const p = (Date.now() - k0.t0) / 100; tm.firstChild.style.width = Math.min(p, 100) + '%'; tm.classList.toggle('over', p > 100); }, 100);
+  act.pick = v => { if (done) return; done = true; clearInterval(tick); clock = null; const ok = t.o[v] === t.ans; S.trap[0]++; if (ok) { S.trap[1]++; c++; } save(); mark(t.o, t.ans, +v); $('#fb').innerHTML = `<div class="ver ${ok ? '' : 'no'}"><b>${ok ? 'Caught it' : 'Answer: ' + esc(t.ans)}</b>${esc(t.why)}</div><div class="foot"><div class="row"><button class="btn go" data-a="next">Next</button></div></div>`; view.querySelector('.ver').scrollIntoView({ block: 'nearest' }); };
+  act.next = () => swap('traps', n + 1, c, order); keys = k => k === 'Enter' ? done && act.next() : pressOp(k);
+},
+exam(E) {
+  if (!E) { E = { m: examIds().map(make), pick: Array(10).fill(null), ms: Array(10).fill(0), i: 0, left: 420e3 }; stack[stack.length - 1] = ['exam', E]; }
+  if (E.over) return examResult(E);
+  const c = clock = { t0: Date.now() }; let armed = false;
+  const mm = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const flush = () => { const d = Date.now() - c.t0; c.t0 = Date.now(); E.ms[E.i] += d; E.left -= d; };
+  const finish = () => { flush(); clock = null; E.over = true; E.items = E.m.map((m, i) => ({ m, pick: E.pick[i], ms: E.ms[i], skip: E.pick[i] == null, ...(E.pick[i] == null ? { ok: false } : record(m, E.pick[i], E.ms[i])) })); const a = E.items.filter(x => !x.skip).length, r = E.items.filter(x => x.ok).length; S.exams.push([today(), r - (a - r) / 4, a, r]); S.exams = S.exams.slice(-60); save(); draw(); };
+  const paint = () => { const m = E.m[E.i], list = m.o.map(o => o[0]);
+    page('Exam set', `<div class="pal">${E.m.map((_, i) => `<button data-a="jump" data-v="${i}" aria-label="Question ${i + 1}" class="${E.pick[i] != null ? 'd' : ''} ${i === E.i ? 'c' : ''}">${i + 1}</button>`).join('')}</div><p class="q">${esc(m.q)}</p>${ops(list)}<div class="foot"><div class="row"><button class="btn" data-a="submit">Submit</button><button class="btn go" data-a="nextq">${E.pick[E.i] == null ? 'Skip' : 'Next'}</button></div></div>`, `<span id="left">${mm(E.left)}</span>`);
+    view.querySelectorAll('.ops button').forEach((b, k) => b.classList.toggle('sel', list[k] === E.pick[E.i]));
+    act.pick = v => { flush(); E.pick[E.i] = E.pick[E.i] === list[v] ? null : list[v]; const y = view.scrollTop; paint(); view.scrollTop = y; }; };
+  act.jump = v => { flush(); E.i = +v; paint(); view.scrollTop = 0; }; act.nextq = () => act.jump((E.i + 1) % 10);
+  act.submit = (_, b) => { if (armed) return finish(); armed = true; const n = E.pick.filter(p => p == null).length; b.textContent = n ? `Submit with ${n} blank?` : 'Submit now?'; setTimeout(() => { armed = false; if (b.isConnected) b.textContent = 'Submit'; }, 3000); };
+  tick = setInterval(() => { const l = E.left - (Date.now() - c.t0); if (l <= 0) return finish(); const e = $('#left'); if (e) e.textContent = mm(l); }, 250);
+  keys = k => k === 'Enter' ? act.nextq() : pressOp(k); paint();
+},
+report() {
+  const all = Object.values(S.st), n = all.reduce((a, t) => a + t.n, 0), c = all.reduce((a, t) => a + t.c, 0), d = today(), best = S.exams.slice(-5);
+  page('Report', `<div class="nums"><div><b>${n}</b><span>questions solved</span></div><div><b>${n ? Math.round(100 * c / n) + '%' : '–'}</b><span>accuracy</span></div><div><b>${S.days[d] || 0}</b><span>today</span></div></div>
+  ${best.length ? `<h2>Last exam sets</h2><div class="list">${best.slice().reverse().map(e => `<button disabled><div><b>${e[1]} marks</b><small>${e[2]} attempted, ${e[3]} right</small></div><em>${e[0] === d ? 'today' : many(d - e[0], 'day') + ' ago'}</em></button>`).join('')}</div>` : ''}
+  <div class="row"><button class="btn" data-a="go" data-v="book">Mistake notebook (${S.book.length})</button></div>
+  <h2>Speed by question type</h2><p class="mute">Average of your last 8 tries against the target. Tap one to work on it.</p>
+  ${MODS.map(([k, t]) => `<h2 style="font-size:18px">${t}</h2><div class="heat">${Q.filter(q => q.m === k).map(q => { const s = status(q.id), l = S.st[q.id]?.l || [], av = l.length && Math.round(l.reduce((a, x) => a + x[1], 0) / l.length); return `<button class="${s}" data-a="learn" data-v="${q.id}"><span>${q.n}</span><small>${l.length ? `${av} s of ${q.T} s, ${l.filter(x => x[0]).length}/${l.length}` : 'Target ' + q.T + ' s'}</small></button>`; }).join('')}</div>`).join('')}`);
+},
+book() {
+  const L = S.book.filter(b => QM[b.m.id]).map(b => ({ m: b.m, pick: b.pick, ms: b.s * 1000, ok: b.pick === b.m.ans }));
+  page('Mistake notebook', L.length ? `<p class="mute" style="margin-top:14px">Your last ${L.length} wrong or slow questions, newest first.</p>${rows(L)}` : `<p class="q">Nothing here yet.</p><p>Questions you get wrong, or take too long on, are kept here with their working.</p>`); bindRows(L);
+},
+settings() {
+  page('Settings', `<h2>Backup</h2><p>Progress stays on this device only. Copy it now and then, and paste it here to restore or to move between phone and laptop.</p><div class="row"><button class="btn" data-a="copy">Copy my progress</button></div><p style="margin:14px 0 6px"><label for="bk">Paste a backup</label></p><textarea id="bk" autocomplete="off"></textarea><div class="row"><button class="btn" data-a="restore">Restore it</button></div><p id="msg" role="status" style="margin-top:10px;font-weight:700"></p>
+  <h2>Start over</h2><div class="row"><button class="btn" data-a="reset" style="background:var(--redt);color:var(--red)">Erase all progress</button></div><p class="mute" style="margin-top:22px">One-Liner Sprint, ${VERSION}. ${Q.length} question types, ${TRAPS.length} trap types. On a laptop, use keys 1 to 5 and Enter.</p>`);
+  const say = t => $('#msg').textContent = t; let armed = false;
+  act.copy = async () => { const t = JSON.stringify(S); try { await navigator.clipboard.writeText(t); say('Copied. Paste it into Notes.'); } catch (e) { $('#bk').value = t; $('#bk').select(); say('Select all the text in the box and copy it.'); } };
+  act.restore = () => { try { const o = JSON.parse($('#bk').value), z = blank(); if (!o || typeof o.st !== 'object' || !Array.isArray(o.book)) throw 0; S = Object.assign(z, o); save(); say('Restored.'); } catch (e) { say('That is not a One-Liner Sprint backup. Nothing was changed.'); } };
+  act.reset = (_, b) => { if (!armed) { armed = true; b.textContent = 'Tap again to erase everything'; return; } S = blank(); save(); armed = false; b.textContent = 'Erase all progress'; say('Erased.'); };
+}
+};
+const rows = L => `<div class="list">${L.map((x, i) => `<button data-a="open" data-v="${i}"><div><b>${QM[x.m.id].n}</b><small>${esc(x.m.q.slice(0, 90))}…</small></div><em class="pill ${x.skip ? '' : x.ok ? (x.slow ? 'slow' : 'ok') : 'weak'}">${x.skip ? 'Skipped' : (x.ok ? 'Right' : 'Wrong') + ', ' + secs(x.ms) + ' s'}</em></button>`).join('')}</div>`;
+const bindRows = L => act.open = i => { const x = L[i], w = x.pick != null && !x.ok && why(x.m, x.pick); sheet.innerHTML = `<div role="dialog" aria-label="Solution"><p class="q" style="margin-top:4px">${esc(x.m.q)}</p><div class="ver ${x.ok ? '' : 'no'}"><b>Answer: ${esc(x.m.ans)}</b>${x.pick == null ? 'You skipped it.' : x.ok ? 'You got it.' : 'You chose ' + esc(x.pick) + '. ' + (w ? esc(w) : '')}</div>${tipBox(x.m.id)}${ways(x.m)}<div class="row"><button class="btn" data-a="learn" data-v="${x.m.id}">Practise this type</button><button class="btn go" data-a="shut">Close</button></div></div>`; sheet.hidden = false; };
+/* exam mix: two from each topic, harder and easier types together */
+const examIds = () => shuffle(MODS.flatMap(([k]) => shuffle(Q.filter(q => q.m === k)).slice(0, 2).map(q => q.id)));
+function examResult(E) {
+  const L = E.items, a = L.filter(x => !x.skip), r = a.filter(x => x.ok).length, w = a.length - r, lost = L.filter(x => !x.ok).reduce((t, x) => t + x.ms, 0), worst = L.slice().sort((x, y) => y.ms - x.ms)[0];
+  page('Exam set result', `<p class="big" style="margin-top:20px">${r - w / 4}</p><p>marks out of 10, after −${w / 4} for ${many(w, 'wrong answer')}.</p><div class="nums"><div><b>${a.length}</b><span>attempted</span></div><div><b>${a.length ? Math.round(100 * r / a.length) : 0}%</b><span>accuracy</span></div><div><b>${secs(lost)} s</b><span>spent without a mark</span></div></div>
+  <p style="margin-top:14px">${lost > 9e4 ? `Skip sooner. If no method shows in 10 seconds, move on and come back.` : a.length && r / a.length < 0.7 ? 'Too many wrong answers. Redo those types with guided steps before the next set.' : a.length < 8 ? 'Attempts are low. Aim for 8 in the next set.' : 'Good balance of attempts and accuracy.'} The longest one was ${QM[worst.m.id].n.toLowerCase()} at ${secs(worst.ms)} s.</p><h2>Questions</h2>${rows(L)}<div class="foot"><div class="row"><button class="btn" data-a="home">Home</button><button class="btn go" data-a="exam2">Another set</button></div></div>`);
+  bindRows(L); act.exam2 = () => swap('exam');
+}
+Object.assign(act, {
+  back, go: v => go(v), home: () => { stack = [['home']]; draw(); }, mod: k => go('mod', k), learn: id => go('learn', id), shut: () => sheet.hidden = true, exam: () => go('exam'),
+  smart: () => go('run', { title: 'Today\'s 10', ids: smart(10), more: () => smart(10) }),
+  drillmod: k => { const f = () => shuffle(Q.filter(q => q.m === k).map(q => q.id)).slice(0, 10), g = () => { const a = f(); while (a.length < 10) a.push(f()[0]); return a; }; go('run', { title: MODS.find(m => m[0] === k)[1], ids: g(), more: g }); },
+  rev: () => { const d = shuffle(due()).slice(0, 10); if (d.length) go('run', { title: 'Revision', ids: d, more: () => { const n = shuffle(due()).slice(0, 10); return n.length ? n : smart(10); } }); else go('book'); }
+});
+draw();
+if (/\.github\.io$/.test(location.hostname) && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.ready.then(r => navigator.onLine && r.active.postMessage('check')).catch(() => {}); try { navigator.storage?.persist?.(); } catch (e) {} }
+}
+
+</script>
+</body>
+</html>
